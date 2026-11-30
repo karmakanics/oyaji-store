@@ -1,0 +1,392 @@
+{% comment %}
+  Section contract.
+  Booking band (SPEC § 3 Home 5): black background, <h2> "Book your car in",
+  a short Shopify contact form (car, mobile, email, what it needs) and a
+  WhatsApp link. Submissions arrive as normal store contact emails; field names
+  are `contact[Car]` etc. so each answer is labelled in the email.
+  Shopify requires an email address on contact forms, so the form has one.
+  @example
+  <!-- templates/index.json → "type": "oyaji-booking-band" -->
+{% endcomment %}
+
+{%- liquid
+  assign form_id = 'OyajiBookingBand-' | append: section.id
+  assign whatsapp_prefill = 'oyaji.whatsapp.prefill_general' | t
+  capture whatsapp_url
+    render 'oyaji-whatsapp-url', message: whatsapp_prefill
+  endcapture
+  assign whatsapp_url = whatsapp_url | strip
+-%}
+
+<section
+  class="oyaji-booking-band oyaji-section oyaji-surface-dark"
+  aria-labelledby="OyajiBookingHeading-{{ section.id }}"
+>
+  <div class="oyaji-container oyaji-booking-band__inner">
+    <div class="oyaji-booking-band__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="oyaji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2
+        id="OyajiBookingHeading-{{ section.id }}"
+        class="oyaji-display oyaji-display--section"
+      >
+        {{- section.settings.heading | escape | newline_to_br -}}
+      </h2>
+      {%- if section.settings.body != blank -%}
+        <p class="oyaji-booking-band__body">{{ section.settings.body | escape }}</p>
+      {%- endif -%}
+      {%- if whatsapp_url != blank and section.settings.whatsapp_label != blank -%}
+        <a
+          class="oyaji-booking-band__whatsapp"
+          href="{{ whatsapp_url }}"
+          target="_blank"
+          rel="noopener"
+        >
+          {{- section.settings.whatsapp_label | escape }}
+          <span class="oyaji-visually-hidden">{{ 'oyaji.general.opens_new_window' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- form 'contact', id: form_id, class: 'oyaji-booking-band__form' -%}
+      <input type="hidden" name="contact[Request type]" value="{{ section.settings.subject | escape }}">
+
+      {%- if form.posted_successfully? -%}
+        <p class="oyaji-booking-band__status oyaji-booking-band__status--success" role="status" tabindex="-1" autofocus>
+          {{- section.settings.success_message | escape -}}
+        </p>
+      {%- elsif form.errors -%}
+        <div class="oyaji-booking-band__status oyaji-booking-band__status--error" role="alert">
+          <p>{{ 'oyaji.booking.error' | t }}</p>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+
+      <div class="oyaji-field">
+        <label class="oyaji-field__label" for="{{ form_id }}-car">{{ section.settings.car_label | escape }}</label>
+        <input
+          class="oyaji-field__input"
+          id="{{ form_id }}-car"
+          type="text"
+          name="contact[Car]"
+          placeholder="{{ section.settings.car_placeholder | escape }}"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="oyaji-field">
+        <label class="oyaji-field__label" for="{{ form_id }}-mobile">{{ section.settings.mobile_label | escape }}</label>
+        <input
+          class="oyaji-field__input"
+          id="{{ form_id }}-mobile"
+          type="tel"
+          name="contact[Mobile]"
+          placeholder="{{ section.settings.mobile_placeholder | escape }}"
+          autocomplete="tel"
+          required
+        >
+      </div>
+
+      <div class="oyaji-field oyaji-field--full">
+        <label class="oyaji-field__label" for="{{ form_id }}-email">{{ section.settings.email_label | escape }}</label>
+        <input
+          class="oyaji-field__input"
+          id="{{ form_id }}-email"
+          type="email"
+          name="contact[email]"
+          placeholder="{{ section.settings.email_placeholder | escape }}"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+          {% if form.errors contains 'email' %}
+            aria-invalid="true"
+          {% endif %}
+        >
+      </div>
+
+      <div class="oyaji-field oyaji-field--full">
+        <label class="oyaji-field__label" for="{{ form_id }}-needs">{{ section.settings.needs_label | escape }}</label>
+        <textarea
+          class="oyaji-field__input oyaji-field__input--textarea"
+          id="{{ form_id }}-needs"
+          name="contact[body]"
+          rows="3"
+          placeholder="{{ section.settings.needs_placeholder | escape }}"
+        ></textarea>
+      </div>
+
+      <button class="oyaji-button oyaji-button--primary oyaji-booking-band__submit" type="submit">
+        {{- section.settings.submit_label | escape -}}
+      </button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .oyaji-booking-band__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px 56px;
+  }
+
+  .oyaji-booking-band__intro {
+    display: flex;
+    flex: 1 1 420px;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .oyaji-booking-band__body {
+    max-width: 440px;
+    margin: 0;
+    color: var(--c-tag-text-dark);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .oyaji-booking-band__whatsapp {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    min-height: 48px;
+    color: var(--c-white);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .oyaji-booking-band__whatsapp:hover {
+    color: var(--c-pink-on-dark);
+  }
+
+  .oyaji-booking-band__whatsapp:focus-visible {
+    outline: 2px solid var(--c-pink-on-dark);
+    outline-offset: 2px;
+  }
+
+  .oyaji-booking-band__form {
+    display: grid;
+    flex: 1 1 520px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 24px;
+    border: 1px solid var(--c-line-dark);
+    background-color: var(--c-panel-dark);
+  }
+
+  .oyaji-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .oyaji-field__label {
+    color: var(--c-muted-dark);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Section prefix beats Horizon's global input:not(...) colours. */
+  .oyaji-booking-band .oyaji-field__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--c-field-border-dark);
+    border-radius: 0;
+    background-color: var(--c-black);
+    color: var(--c-white);
+    font-family: var(--oyaji-font-body);
+    font-size: 16px; /* 16px stops iOS zooming into the field */
+  }
+
+  .oyaji-booking-band .oyaji-field__input--textarea {
+    padding-block: 14px;
+    resize: vertical;
+  }
+
+  .oyaji-booking-band .oyaji-field__input::placeholder {
+    color: var(--c-placeholder-dark);
+    opacity: 1;
+  }
+
+  .oyaji-booking-band .oyaji-field__input:focus-visible {
+    outline: 2px solid var(--c-pink-on-dark);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+
+  .oyaji-booking-band .oyaji-field__input[aria-invalid='true'] {
+    border-color: var(--c-pink-on-dark);
+  }
+
+  .oyaji-booking-band__submit {
+    width: 100%;
+  }
+
+  .oyaji-booking-band__status {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--c-line-dark);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .oyaji-booking-band__status p,
+  .oyaji-booking-band__status ul {
+    margin: 0;
+  }
+
+  .oyaji-booking-band__status--success {
+    border-color: var(--c-pink);
+  }
+
+  .oyaji-booking-band__status--error {
+    border-color: var(--c-pink-on-dark);
+    color: var(--c-white);
+  }
+
+  @media (min-width: 560px) {
+    .oyaji-booking-band__form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oyaji-field--full,
+    .oyaji-booking-band__submit,
+    .oyaji-booking-band__status {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 750px) {
+    .oyaji-booking-band__form {
+      padding: 40px;
+    }
+
+    .oyaji-booking-band__body {
+      font-size: 1.125rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:oyaji.sections.booking_band.name",
+  "tag": "div",
+  "class": "oyaji-booking-band-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:oyaji.sections.common.eyebrow",
+      "default": "Bookings"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:oyaji.sections.common.heading",
+      "info": "t:oyaji.sections.booking_band.heading_info",
+      "default": "Book your\ncar in"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "t:oyaji.sections.common.body",
+      "default": "Tell us what you drive and what it needs. We’ll come back with a time and a quote — usually within one working day."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_label",
+      "label": "t:oyaji.sections.booking_band.whatsapp_label",
+      "info": "t:oyaji.sections.common.whatsapp_info",
+      "default": "Rather chat? Message us on WhatsApp →"
+    },
+    {
+      "type": "header",
+      "content": "t:oyaji.sections.booking_band.form"
+    },
+    {
+      "type": "text",
+      "id": "car_label",
+      "label": "t:oyaji.sections.booking_band.car_label",
+      "default": "Your car"
+    },
+    {
+      "type": "text",
+      "id": "car_placeholder",
+      "label": "t:oyaji.sections.booking_band.car_placeholder",
+      "default": "e.g. 1996 Nissan 180SX"
+    },
+    {
+      "type": "text",
+      "id": "mobile_label",
+      "label": "t:oyaji.sections.booking_band.mobile_label",
+      "default": "Mobile / WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "mobile_placeholder",
+      "label": "t:oyaji.sections.booking_band.mobile_placeholder",
+      "default": "[Your number]"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "t:oyaji.sections.booking_band.email_label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "t:oyaji.sections.booking_band.email_placeholder",
+      "default": "you@example.com"
+    },
+    {
+      "type": "text",
+      "id": "needs_label",
+      "label": "t:oyaji.sections.booking_band.needs_label",
+      "default": "What does it need?"
+    },
+    {
+      "type": "text",
+      "id": "needs_placeholder",
+      "label": "t:oyaji.sections.booking_band.needs_placeholder",
+      "default": "Service, coilovers, a noise you can’t place…"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "t:oyaji.sections.booking_band.submit_label",
+      "default": "Send booking request"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "t:oyaji.sections.booking_band.success_message",
+      "default": "Thanks — we’ve got your request. We’ll be in touch, usually within one working day."
+    },
+    {
+      "type": "text",
+      "id": "subject",
+      "label": "t:oyaji.sections.booking_band.subject",
+      "info": "t:oyaji.sections.booking_band.subject_info",
+      "default": "Booking request (home page)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:oyaji.sections.booking_band.name"
+    }
+  ]
+}
+{% endschema %}

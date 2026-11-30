@@ -1,0 +1,256 @@
+{% comment %}
+  Section contract.
+  "Recent builds" (SPEC § 3 Home 3): black background, <h2> title, "All builds"
+  link and the latest `build` metaobjects as cards. Featured builds come first,
+  then the most recent by `completed_on`.
+  Until any build metaobjects exist, the `placeholder` blocks are shown instead
+  so the layout can be reviewed. They disappear automatically once real builds
+  are published.
+  @example
+  <!-- templates/index.json → "type": "oyaji-recent-builds" with "placeholder" blocks -->
+{% endcomment %}
+
+{%- liquid
+  assign root = routes.root_url | remove_last: '/'
+  assign builds_fallback = root | append: '/pages/builds'
+  assign all_url = section.settings.link | default: builds_fallback
+  assign limit = section.settings.limit
+-%}
+
+{%- capture build_cards -%}
+  {%- if shop.metaobjects.build.values.size > 0 -%}
+    {%- paginate shop.metaobjects.build.values by 250 -%}
+      {%- liquid
+        # Pick the top N: featured first, then newest completed_on.
+        # Sort key is "1" or "0" for featured, followed by the date as YYYYMMDD.
+        assign picked = '|'
+        for i in (1..limit)
+          assign best = nil
+          assign best_key = ''
+          for candidate in shop.metaobjects.build.values
+            assign marker = '|' | append: candidate.system.handle | append: '|'
+            if picked contains marker
+              continue
+            endif
+            assign key = '0'
+            if candidate.featured.value == true
+              assign key = '1'
+            endif
+            assign date_key = '00000000'
+            if candidate.completed_on.value != blank
+              assign date_key = candidate.completed_on.value | date: '%Y%m%d'
+            endif
+            assign key = key | append: date_key
+            if best_key == '' or key > best_key
+              assign best = candidate
+              assign best_key = key
+            endif
+          endfor
+          if best == nil
+            break
+          endif
+          assign picked = picked | append: best.system.handle | append: '|'
+          render 'oyaji-build-card', build: best
+        endfor
+      -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if build_cards == blank -%}
+  {%- capture build_cards -%}
+    {%- for block in section.blocks limit: limit -%}
+      {%- render 'oyaji-build-card',
+        url: all_url,
+        title: block.settings.title,
+        scope: block.settings.scope,
+        work_type: block.settings.work_type,
+        summary: block.settings.summary,
+        count_label: block.settings.count,
+        image: block.settings.image,
+        image_hint: block.settings.image_hint,
+        attributes: block.shopify_attributes
+      -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
+<section
+  id="builds"
+  class="oyaji-recent-builds oyaji-section oyaji-surface-dark"
+  aria-labelledby="OyajiBuildsHeading-{{ section.id }}"
+>
+  <div class="oyaji-container">
+    <div class="oyaji-section-head">
+      <div class="oyaji-section-head__main">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="oyaji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2
+          id="OyajiBuildsHeading-{{ section.id }}"
+          class="oyaji-display oyaji-display--section oyaji-section-head__title"
+        >
+          {{- section.settings.heading | escape -}}
+        </h2>
+        {%- if section.settings.intro != blank -%}
+          <p class="oyaji-section-head__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a class="oyaji-link oyaji-recent-builds__all" href="{{ all_url }}">
+          {{- section.settings.link_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if build_cards != blank -%}
+      <ul class="oyaji-grid oyaji-recent-builds__grid" role="list">
+        {{ build_cards }}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .oyaji-recent-builds .oyaji-section-head {
+    margin-block-end: 40px;
+  }
+
+  .oyaji-recent-builds__all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .oyaji-recent-builds__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 750px) {
+    .oyaji-recent-builds .oyaji-section-head {
+      margin-block-end: 48px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:oyaji.sections.recent_builds.name",
+  "tag": "div",
+  "class": "oyaji-recent-builds-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:oyaji.sections.common.eyebrow",
+      "default": "From the workshop"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:oyaji.sections.common.heading",
+      "default": "Recent builds"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:oyaji.sections.common.intro",
+      "default": "Every car that comes through the door — a quick service or a full rebuild — photographed and written up."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:oyaji.sections.recent_builds.link_label",
+      "default": "All builds →"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:oyaji.sections.common.link",
+      "info": "t:oyaji.sections.common.builds_link_info"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:oyaji.sections.recent_builds.limit",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "paragraph",
+      "content": "t:oyaji.sections.recent_builds.source_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "placeholder",
+      "name": "t:oyaji.sections.recent_builds.block_name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:oyaji.sections.recent_builds.block_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:oyaji.sections.common.image"
+        },
+        {
+          "type": "text",
+          "id": "image_hint",
+          "label": "t:oyaji.sections.common.image_hint",
+          "info": "t:oyaji.sections.common.image_hint_info",
+          "default": "Photo — 180SX"
+        },
+        {
+          "type": "text",
+          "id": "count",
+          "label": "t:oyaji.sections.recent_builds.count",
+          "default": "12 photos"
+        },
+        {
+          "type": "text",
+          "id": "scope",
+          "label": "t:oyaji.sections.recent_builds.scope",
+          "default": "Major"
+        },
+        {
+          "type": "text",
+          "id": "work_type",
+          "label": "t:oyaji.sections.recent_builds.work_type",
+          "default": "Suspension + engine"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:oyaji.sections.recent_builds.car",
+          "default": "Nissan 180SX"
+        },
+        {
+          "type": "text",
+          "id": "summary",
+          "label": "t:oyaji.sections.recent_builds.summary",
+          "default": "[One-line summary of the work]"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:oyaji.sections.recent_builds.name",
+      "blocks": [
+        { "type": "placeholder" },
+        { "type": "placeholder" },
+        { "type": "placeholder" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,146 @@
+{% doc %}
+  Renders one build card (photo, photo/video count badge, Major/Minor tag, work
+  type, <h3> title, summary). Pass a `build` metaobject, or pass the plain
+  fields for a placeholder card when no builds exist yet.
+
+  @param {object} [build] - A `build` metaobject (SPEC § 4). When set, all other fields are read from it.
+  @param {string} [url] - Card link. Used when `build` is not set.
+  @param {string} [title] - Car name, e.g. "Nissan 180SX".
+  @param {string} [scope] - "Major" or "Minor".
+  @param {string} [work_type] - e.g. "Suspension + engine".
+  @param {string} [summary] - One-line summary.
+  @param {string} [count_label] - Badge text, e.g. "12 photos".
+  @param {object} [image] - Image for a placeholder card.
+  @param {string} [image_hint] - Text shown in the striped frame when there is no photo.
+  @param {string} [attributes] - Extra attributes for the list item (block.shopify_attributes).
+
+  @example
+  {% render 'oyaji-build-card', build: build %}
+  {% render 'oyaji-build-card', title: 'Nissan 180SX', scope: 'Major', url: '/pages/builds' %}
+{% enddoc %}
+
+{%- liquid
+  if build
+    assign url = build.system.url
+    assign title = build.title.value
+    if title == blank and build.vehicle.value
+      assign vehicle = build.vehicle.value
+      assign title = vehicle.make.value | append: ' ' | append: vehicle.model.value
+    endif
+    assign scope = build.scope.value
+    assign work_type = build.work_types.value | join: ' + '
+    assign summary = build.summary.value
+    assign image = build.photos.value.first
+    assign image_hint = title
+
+    assign photo_count = build.photos.value.size | default: 0
+    assign video_count = build.youtube_urls.value.size | default: 0
+    assign count_label = ''
+    if photo_count > 0
+      assign count_label = 'oyaji.builds.photos' | t: count: photo_count
+    endif
+    if video_count > 0
+      assign videos_label = 'oyaji.builds.videos' | t: count: video_count
+      if count_label != blank
+        assign count_label = count_label | append: ' · '
+      endif
+      assign count_label = count_label | append: videos_label
+    endif
+  endif
+-%}
+
+<li class="oyaji-build-card__item" {{ attributes }}>
+  <a class="oyaji-card oyaji-build-card" href="{{ url }}">
+    <div class="oyaji-build-card__media{% if image == blank %} oyaji-ph{% else %} oyaji-media{% endif %}">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 1200
+          | image_tag:
+            widths: '400, 600, 800, 1200',
+            sizes: '(min-width: 1280px) 410px, (min-width: 750px) 50vw, 100vw',
+            loading: 'lazy',
+            alt: image.alt | default: title
+        }}
+      {%- elsif image_hint != blank -%}
+        <span class="oyaji-build-card__hint" aria-hidden="true">{{ image_hint | escape }}</span>
+      {%- endif -%}
+      {%- if count_label != blank -%}
+        <span class="oyaji-badge oyaji-build-card__count">{{ count_label | escape }}</span>
+      {%- endif -%}
+    </div>
+    <div class="oyaji-build-card__body">
+      {%- if scope != blank or work_type != blank -%}
+        <div class="oyaji-build-card__tags">
+          {%- if scope != blank -%}
+            <span class="oyaji-tag oyaji-tag--accent">{{ scope | escape }}</span>
+          {%- endif -%}
+          {%- if work_type != blank -%}
+            <span class="oyaji-tag">{{ work_type | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <h3 class="oyaji-display oyaji-display--card oyaji-card__title oyaji-build-card__title">{{ title | escape }}</h3>
+      {%- if summary != blank -%}
+        <p class="oyaji-build-card__summary">{{ summary | escape }}</p>
+      {%- endif -%}
+    </div>
+  </a>
+</li>
+
+{% stylesheet %}
+  .oyaji-build-card__item {
+    display: flex;
+    min-width: 0;
+  }
+
+  .oyaji-build-card {
+    --oyaji-card-bg: var(--c-card-dark);
+    flex: 1;
+  }
+
+  .oyaji-build-card__media {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    aspect-ratio: 4 / 3;
+    padding: 16px;
+  }
+
+  .oyaji-build-card__hint {
+    min-width: 0;
+  }
+
+  .oyaji-build-card__count {
+    position: relative;
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+
+  .oyaji-build-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+  }
+
+  .oyaji-build-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .oyaji-build-card__title {
+    margin-block-start: 6px;
+  }
+
+  .oyaji-build-card__summary {
+    margin: 0;
+    color: var(--oyaji-muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+{% endstylesheet %}

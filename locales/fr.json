@@ -40,6 +40,34 @@
       "facebook": "Facebook",
       "egg_alt": "The Oyaji — 親父, the old man",
       "egg_tooltip": "親父 — Senior is watching"
+    },
+    "builds": {
+      "photos": {
+        "one": "{{ count }} photo",
+        "other": "{{ count }} photos"
+      },
+      "videos": {
+        "one": "{{ count }} video",
+        "other": "{{ count }} videos"
+      }
+    },
+    "shop": {
+      "universal_fit": "Universal fit",
+      "more_fits": "+{{ count }} more",
+      "price_from": "From {{ price }}",
+      "in_stock": "In stock",
+      "one_only": "1 only",
+      "sold_out": "Sold out",
+      "condition_new": "NEW",
+      "condition_used": "USED",
+      "photo_placeholder": "Product photo"
+    },
+    "booking": {
+      "error": "Please check the form:"
+    },
+    "contact": {
+      "map_placeholder": "Map embed",
+      "whatsapp_missing": "Only you can see this. Add the WhatsApp number in Theme settings → WhatsApp to show this card."
     }
   },  "blocks": {
     "load_video": "Charger la vidéo : {{ description }}",

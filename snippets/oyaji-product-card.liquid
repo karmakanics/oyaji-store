@@ -1,0 +1,193 @@
+{% doc %}
+  Renders one parts card (square photo, NEW/USED badge, fitment line, title,
+  price, stock note). Pass a `product`, or pass the plain fields for a
+  placeholder card when no collection is chosen yet.
+
+  Reads `oyaji.condition`, `oyaji.universal_fit`, `oyaji.fits` and `oyaji.make`
+  product metafields (SPEC § 4). The stock note says "1 only" when tracked
+  inventory is exactly 1.
+
+  @param {object} [product] - The product to show. When set, the fields below are ignored.
+  @param {string} [url] - Card link for a placeholder card.
+  @param {string} [title] - Placeholder product title.
+  @param {string} [fits] - Placeholder fitment line, e.g. "S13 / 180SX".
+  @param {string} [condition] - "New" or "Used".
+  @param {string} [price] - Placeholder price text.
+  @param {string} [stock] - Placeholder stock note.
+  @param {string} [attributes] - Extra attributes for the list item (block.shopify_attributes).
+
+  @example
+  {% render 'oyaji-product-card', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign image = nil
+  if product
+    assign url = product.url
+    assign title = product.title
+    assign image = product.featured_image
+    assign condition = product.metafields.oyaji.condition.value
+
+    assign fits = ''
+    if product.metafields.oyaji.universal_fit.value == true
+      assign fits = 'oyaji.shop.universal_fit' | t
+    elsif product.metafields.oyaji.fits.value.size > 0
+      assign vehicles = product.metafields.oyaji.fits.value
+      assign vehicle = vehicles.first
+      assign fits = vehicle.make.value | append: ' ' | append: vehicle.model.value
+      if vehicle.chassis_code.value != blank
+        assign fits = fits | append: ' (' | append: vehicle.chassis_code.value | append: ')'
+      endif
+      if vehicles.size > 1
+        assign more_count = vehicles.size | minus: 1
+        assign more_label = 'oyaji.shop.more_fits' | t: count: more_count
+        assign fits = fits | append: ' ' | append: more_label
+      endif
+    elsif product.metafields.oyaji.make.value.size > 0
+      assign fits = product.metafields.oyaji.make.value | join: ' / '
+    endif
+
+    if product.price_varies
+      assign min_price = product.price_min | money
+      assign price = 'oyaji.shop.price_from' | t: price: min_price
+    else
+      assign price = product.price | money
+    endif
+
+    assign variant = product.selected_or_first_available_variant
+    if product.available == false
+      assign stock = 'oyaji.shop.sold_out' | t
+    elsif variant.inventory_management == 'shopify' and variant.inventory_quantity == 1
+      assign stock = 'oyaji.shop.one_only' | t
+    else
+      assign stock = 'oyaji.shop.in_stock' | t
+    endif
+  endif
+
+  assign condition_key = condition | downcase | strip
+  if condition_key == 'new'
+    assign badge_label = 'oyaji.shop.condition_new' | t
+  elsif condition_key == 'used'
+    assign badge_label = 'oyaji.shop.condition_used' | t
+  else
+    assign badge_label = condition
+  endif
+-%}
+
+<li class="oyaji-product-card__item" {{ attributes }}>
+  <a class="oyaji-card oyaji-product-card" href="{{ url }}">
+    <div class="oyaji-product-card__media{% if image == blank %} oyaji-ph{% else %} oyaji-media{% endif %}">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 900
+          | image_tag:
+            widths: '300, 450, 600, 900',
+            sizes: '(min-width: 1280px) 300px, (min-width: 750px) 50vw, 100vw',
+            loading: 'lazy',
+            alt: image.alt | default: title
+        }}
+      {%- else -%}
+        <span aria-hidden="true">{{ 'oyaji.shop.photo_placeholder' | t }}</span>
+      {%- endif -%}
+      {%- if badge_label != blank -%}
+        <span class="oyaji-badge oyaji-product-card__badge{% if condition_key == 'new' %} oyaji-badge--pink{% endif %}">
+          {{- badge_label | escape -}}
+        </span>
+      {%- endif -%}
+    </div>
+    <div class="oyaji-product-card__body">
+      {%- if fits != blank -%}
+        <p class="oyaji-product-card__fits">{{ fits | escape }}</p>
+      {%- endif -%}
+      <h3 class="oyaji-product-card__title">{{ title | escape }}</h3>
+      <div class="oyaji-product-card__meta">
+        {%- if price != blank -%}
+          <span class="oyaji-display oyaji-product-card__price">{{ price }}</span>
+        {%- endif -%}
+        {%- if stock != blank -%}
+          <span class="oyaji-product-card__stock">{{ stock | escape }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </a>
+</li>
+
+{% stylesheet %}
+  .oyaji-product-card__item {
+    display: flex;
+    min-width: 0;
+  }
+
+  .oyaji-product-card {
+    --oyaji-card-bg: var(--c-white);
+    flex: 1;
+  }
+
+  .oyaji-product-card__media {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    aspect-ratio: 1 / 1;
+    padding: 16px;
+  }
+
+  .oyaji-product-card__badge {
+    position: relative;
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+
+  .oyaji-product-card__body {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+  }
+
+  .oyaji-product-card__fits {
+    margin: 0;
+    color: var(--c-muted-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .oyaji-product-card__title {
+    margin: 0;
+    color: var(--c-ink);
+    font-family: var(--oyaji-font-body);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .oyaji-product-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-start: auto;
+    padding-block-start: 8px;
+  }
+
+  .oyaji-product-card__price {
+    color: var(--c-black);
+    font-size: 28px;
+  }
+
+  .oyaji-product-card__stock {
+    color: var(--c-muted-light);
+    font-size: 13px;
+    font-weight: 500;
+  }
+{% endstylesheet %}

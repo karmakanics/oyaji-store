@@ -1,0 +1,210 @@
+{% comment %}
+  Section contract.
+  "Off our shelves" (SPEC § 3 Home 4): stone background, <h2> title, "Shop all
+  parts" button and products from a chosen collection.
+  Until a collection with products is chosen, the `placeholder` blocks show
+  example cards so the layout can be reviewed.
+  @example
+  <!-- templates/index.json → "type": "oyaji-shop-teaser"; pick the collection in the theme editor -->
+{% endcomment %}
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.limit
+  assign button_url = section.settings.button_link
+  if button_url == blank
+    if collection != blank
+      assign button_url = collection.url
+    else
+      assign button_url = routes.all_products_collection_url
+    endif
+  endif
+  assign has_products = false
+  if collection != blank and collection.products_count > 0
+    assign has_products = true
+  endif
+-%}
+
+<section
+  class="oyaji-shop-teaser oyaji-section oyaji-surface-stone"
+  aria-labelledby="OyajiShopHeading-{{ section.id }}"
+>
+  <div class="oyaji-container">
+    <div class="oyaji-section-head">
+      <div class="oyaji-section-head__main">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="oyaji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2
+          id="OyajiShopHeading-{{ section.id }}"
+          class="oyaji-display oyaji-display--section oyaji-section-head__title"
+        >
+          {{- section.settings.heading | escape -}}
+        </h2>
+        {%- if section.settings.intro != blank -%}
+          <p class="oyaji-section-head__intro oyaji-shop-teaser__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a class="oyaji-button oyaji-button--black oyaji-shop-teaser__button" href="{{ button_url }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="oyaji-grid oyaji-shop-teaser__grid" role="list">
+      {%- if has_products -%}
+        {%- for product in collection.products limit: limit -%}
+          {%- render 'oyaji-product-card', product: product -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks limit: limit -%}
+          {%- render 'oyaji-product-card',
+            url: button_url,
+            title: block.settings.title,
+            fits: block.settings.fits,
+            condition: block.settings.condition,
+            price: block.settings.price,
+            stock: block.settings.stock,
+            attributes: block.shopify_attributes
+          -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .oyaji-shop-teaser {
+    --oyaji-grid-min: 260px;
+  }
+
+  .oyaji-shop-teaser__intro {
+    max-width: 480px;
+  }
+
+  .oyaji-shop-teaser__button {
+    min-height: 52px;
+    padding-inline: 28px;
+    font-size: 15px;
+  }
+
+  .oyaji-shop-teaser__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:oyaji.sections.shop_teaser.name",
+  "tag": "div",
+  "class": "oyaji-shop-teaser-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:oyaji.sections.common.eyebrow",
+      "default": "Parts counter"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:oyaji.sections.common.heading",
+      "default": "Off our shelves"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:oyaji.sections.common.intro",
+      "default": "New and quality-checked used parts, packed by the workshop and shipped Australia-wide."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:oyaji.sections.shop_teaser.collection",
+      "info": "t:oyaji.sections.shop_teaser.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:oyaji.sections.shop_teaser.limit",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:oyaji.sections.common.button_label",
+      "default": "Shop all parts"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:oyaji.sections.common.button_link",
+      "info": "t:oyaji.sections.shop_teaser.button_link_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "placeholder",
+      "name": "t:oyaji.sections.shop_teaser.block_name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:oyaji.sections.shop_teaser.block_info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:oyaji.sections.common.title",
+          "default": "Example — coilover kit"
+        },
+        {
+          "type": "text",
+          "id": "fits",
+          "label": "t:oyaji.sections.shop_teaser.fits",
+          "default": "S13 / 180SX"
+        },
+        {
+          "type": "select",
+          "id": "condition",
+          "label": "t:oyaji.sections.shop_teaser.condition",
+          "options": [
+            { "value": "New", "label": "t:oyaji.sections.shop_teaser.condition_new" },
+            { "value": "Used", "label": "t:oyaji.sections.shop_teaser.condition_used" }
+          ],
+          "default": "New"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "t:oyaji.sections.shop_teaser.price",
+          "default": "[$ PRICE]"
+        },
+        {
+          "type": "text",
+          "id": "stock",
+          "label": "t:oyaji.sections.shop_teaser.stock",
+          "default": "In stock"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:oyaji.sections.shop_teaser.name",
+      "blocks": [
+        { "type": "placeholder" },
+        { "type": "placeholder" },
+        { "type": "placeholder" },
+        { "type": "placeholder" }
+      ]
+    }
+  ]
+}
+{% endschema %}
