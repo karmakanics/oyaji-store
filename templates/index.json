@@ -12,21 +12,19 @@
     "hero": {
       "type": "oyaji-hero",
       "settings": {
+        "image": "shopify://shop_images/R32-hero.jpg",
         "image_hint": "Hero photo — wide workshop shot, cars on hoists (e.g. FD RX-7, 180SX), lights on, bonnets up",
         "heading": "Japanese performance workshop in Sydney",
         "slogan": "JDM, done\nproperly.",
         "body": "Servicing, suspension, engine work and full builds for Japanese cars — with a written quote before we start.",
         "primary_label": "Request a booking",
-        "secondary_label": "See our builds"
+        "primary_link": "",
+        "secondary_label": "See our builds",
+        "secondary_link": ""
       }
     },
     "services": {
       "type": "oyaji-services",
-      "settings": {
-        "eyebrow": "Services",
-        "heading": "What we do",
-        "intro": "From a quick oil change to a full build. Every job gets a written quote before we pick up a spanner."
-      },
       "blocks": {
         "service_1": {
           "type": "service",
@@ -34,7 +32,8 @@
             "image_hint": "Photo — oil change on a hoist",
             "title": "Servicing",
             "text": "Oil, filters, plugs, fluids and a once-over by people who know these engines.",
-            "cta": "From [$ PRICE] →"
+            "cta": "From [$ PRICE] →",
+            "link": ""
           }
         },
         "service_2": {
@@ -43,7 +42,8 @@
             "image_hint": "Photo — coilover being fitted",
             "title": "Suspension & coilovers",
             "text": "Coilover installs, arms, bushes and setup — supplied by us or bring your own.",
-            "cta": "From [$ PRICE] →"
+            "cta": "From [$ PRICE] →",
+            "link": ""
           }
         },
         "service_3": {
@@ -52,7 +52,8 @@
             "image_hint": "Photo — engine bay, cam covers off",
             "title": "Engine work",
             "text": "Timing belts, gaskets, turbo and cooling upgrades, through to full rebuilds.",
-            "cta": "Quoted per job →"
+            "cta": "Quoted per job →",
+            "link": ""
           }
         },
         "service_4": {
@@ -61,7 +62,8 @@
             "image_hint": "Photo — car on track or in the pits",
             "title": "Track & race prep",
             "text": "Pre-event checks, brakes, fluids and safety gear fitted so you spend the day driving.",
-            "cta": "From [$ PRICE] →"
+            "cta": "From [$ PRICE] →",
+            "link": ""
           }
         },
         "service_5": {
@@ -70,7 +72,8 @@
             "image_hint": "Photo — stripped shell mid-build",
             "title": "Full builds",
             "text": "Planned with you stage by stage, with a clear quote and regular updates.",
-            "cta": "Let’s talk →"
+            "cta": "Let’s talk →",
+            "link": ""
           }
         },
         "service_6": {
@@ -91,17 +94,15 @@
         "service_4",
         "service_5",
         "service_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Services",
+        "heading": "What we do",
+        "intro": "From a quick oil change to a full build. Every job gets a written quote before we pick up a spanner."
+      }
     },
     "recent_builds": {
       "type": "oyaji-recent-builds",
-      "settings": {
-        "eyebrow": "From the workshop",
-        "heading": "Recent builds",
-        "intro": "Every car that comes through the door — a quick service or a full rebuild — photographed and written up.",
-        "link_label": "All builds →",
-        "limit": 3
-      },
       "blocks": {
         "placeholder_1": {
           "type": "placeholder",
@@ -141,17 +142,18 @@
         "placeholder_1",
         "placeholder_2",
         "placeholder_3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "From the workshop",
+        "heading": "Recent builds",
+        "intro": "Every car that comes through the door — a quick service or a full rebuild — photographed and written up.",
+        "link_label": "All builds →",
+        "link": "",
+        "limit": 3
+      }
     },
     "shop_teaser": {
       "type": "oyaji-shop-teaser",
-      "settings": {
-        "eyebrow": "Parts counter",
-        "heading": "Off our shelves",
-        "intro": "New and quality-checked used parts, packed by the workshop and shipped Australia-wide.",
-        "limit": 4,
-        "button_label": "Shop all parts"
-      },
       "blocks": {
         "placeholder_1": {
           "type": "placeholder",
@@ -199,7 +201,16 @@
         "placeholder_2",
         "placeholder_3",
         "placeholder_4"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Parts counter",
+        "heading": "Off our shelves",
+        "intro": "New and quality-checked used parts, packed by the workshop and shipped Australia-wide.",
+        "collection": "",
+        "limit": 4,
+        "button_label": "Shop all parts",
+        "button_link": ""
+      }
     },
     "booking_band": {
       "type": "oyaji-booking-band",
@@ -236,6 +247,7 @@
         "phone": "[Phone number]",
         "email_label": "Email",
         "email": "[Email address]",
+        "map_url": "",
         "map_title": "Map showing the Car Shop Oyaji workshop"
       }
     }
