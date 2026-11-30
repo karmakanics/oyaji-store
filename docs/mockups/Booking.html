@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car Shop Oyaji — Booking request</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#FF4F8B}a:hover{color:#ffffff}
+.disp{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.9}
+.navlink{color:#ffffff;text-decoration:none;font:600 14px Inter,sans-serif;letter-spacing:0.02em}
+.navlink:hover{color:#FF4F8B}
+.lbl{font:600 12px Inter,sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#a3a3a3}
+.fld{min-height:52px;padding:0 14px;background:#121212;border:1px solid #333333;color:#ffffff;font:400 15px Inter,sans-serif;box-sizing:border-box;width:100%}
+.fld:focus{outline:2px solid #DB1A5B;outline-offset:-1px}
+.fld::placeholder{color:#6b6b6b}
+input[type=checkbox],input[type=radio]{accent-color:#DB1A5B;width:18px;height:18px;margin:0}
+</style>
+</helmet>
+<div style="background: #000000; color: #ffffff; font-family: Inter, sans-serif; min-height: 100%">
+
+  <header style="border-bottom: 1px solid #1f1f1f">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <a href="Home.html" aria-label="Car Shop Oyaji home" style="display: block; line-height: 0"><img src="../../assets/logo-horizontal.png" alt="Car Shop Oyaji" style="height: 34px; width: auto"></a>
+      <nav aria-label="Main" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center">
+        <a class="navlink" href="Home.html#services">Services</a>
+        <a class="navlink" href="Shop.html">Shop parts</a>
+        <a class="navlink" href="Builds.html">Builds</a>
+        <a class="navlink" href="About.html">About</a>
+        <a class="navlink" href="Home.html#contact">Contact</a>
+      </nav>
+      <a href="https://wa.me/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #3a3a3a; color: #ffffff; text-decoration: none; font: 600 14px Inter, sans-serif">WhatsApp us</a>
+    </div>
+  </header>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 120px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+    <form style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #FF4F8B">Booking request</div>
+        <h1 class="disp" style="margin: 0; font-size: 112px">Book your<br>car in</h1>
+        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #b5b5b5">This isn’t a fixed booking yet — we’ll check the job, confirm a time and send a quote before any work starts.</p>
+      </div>
+
+      <fieldset style="border: 0; border-top: 1px solid #262626; padding: 32px 0 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+        <legend class="disp" style="font-size: 32px; padding: 0; float: left; width: 100%; margin-bottom: 4px"><span style="color: #DB1A5B">1.</span> Your car</legend>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-make">Make</label><input class="fld" id="b-make" placeholder="Nissan"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-model">Model</label><input class="fld" id="b-model" placeholder="180SX"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-year">Year</label><input class="fld" id="b-year" placeholder="1996"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1"><label class="lbl" for="b-mods">Engine &amp; existing mods <span style="text-transform: none; letter-spacing: 0; font-weight: 400">(optional)</span></label><input class="fld" id="b-mods" placeholder="e.g. SR20DET, aftermarket ECU, coilovers"></div>
+      </fieldset>
+
+      <fieldset style="border: 0; border-top: 1px solid #262626; padding: 32px 0 0; margin: 0; display: flex; flex-direction: column; gap: 20px">
+        <legend class="disp" style="font-size: 32px; padding: 0; float: left; width: 100%; margin-bottom: 4px"><span style="color: #DB1A5B">2.</span> What does it need?</legend>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 16px; border: 1px solid #DB1A5B; background: #1a0a10; font: 600 15px Inter, sans-serif; cursor: pointer"><input type="checkbox" checked> Servicing</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 16px; border: 1px solid #333333; font: 600 15px Inter, sans-serif; cursor: pointer"><input type="checkbox"> Suspension / coilovers</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 16px; border: 1px solid #333333; font: 600 15px Inter, sans-serif; cursor: pointer"><input type="checkbox"> Engine work</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 16px; border: 1px solid #333333; font: 600 15px Inter, sans-serif; cursor: pointer"><input type="checkbox"> Track / race prep</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 16px; border: 1px solid #333333; font: 600 15px Inter, sans-serif; cursor: pointer"><input type="checkbox"> Build enquiry</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 16px; border: 1px solid #333333; font: 600 15px Inter, sans-serif; cursor: pointer"><input type="checkbox"> Something else</label>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-desc">Tell us more</label><textarea class="fld" id="b-desc" rows="5" placeholder="Symptoms, parts you already have, anything we should know…" style="padding: 14px; resize: vertical"></textarea></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Photos or videos <span style="text-transform: none; letter-spacing: 0; font-weight: 400">(optional)</span></span>
+          <label for="b-files" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 96px; border: 1px dashed #444444; color: #b5b5b5; font: 500 15px Inter, sans-serif; cursor: pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 20h16"></path></svg>
+            Drop files here or <span style="color: #FF4F8B; text-decoration: underline">browse</span>
+          </label>
+          <input id="b-files" type="file" multiple style="position: absolute; width: 1px; height: 1px; opacity: 0">
+        </div>
+      </fieldset>
+
+      <fieldset style="border: 0; border-top: 1px solid #262626; padding: 32px 0 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+        <legend class="disp" style="font-size: 32px; padding: 0; float: left; width: 100%; margin-bottom: 4px"><span style="color: #DB1A5B">3.</span> When &amp; who</legend>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-date">Preferred drop-off</label><input class="fld" id="b-date" type="date"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-flex">Flexibility</label><select class="fld" id="b-flex"><option>Any day that week is fine</option><option>That exact day only</option><option>No rush</option></select></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-name">Your name</label><input class="fld" id="b-name" placeholder="First and last name"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label class="lbl" for="b-phone">Mobile</label><input class="fld" id="b-phone" type="tel" placeholder="[Your number]"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1"><label class="lbl" for="b-email">Email</label><input class="fld" id="b-email" type="email" placeholder="you@example.com"></div>
+        <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px">
+          <span class="lbl">Best way to reach you</span>
+          <div style="display: flex; gap: 24px; flex-wrap: wrap">
+            <label style="display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px"><input type="radio" name="reach" checked> WhatsApp</label>
+            <label style="display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px"><input type="radio" name="reach"> Phone call</label>
+            <label style="display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px"><input type="radio" name="reach"> Email</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
+        <button type="button" style="min-height: 60px; padding: 0 40px; background: #DB1A5B; color: #ffffff; border: 0; font: 700 17px Inter, sans-serif; cursor: pointer">Send booking request</button>
+        <span style="color: #a3a3a3; font-size: 14px">We reply within one working day.</span>
+      </div>
+    </form>
+
+    <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <div style="background: #F2F0EB; padding: 40px 32px; display: flex; flex-direction: column; gap: 20px">
+        <div class="disp" style="font-size: 44px; color: #000000">What happens next</div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; color: #111111; font-size: 15px; line-height: 1.5">
+          <li style="display: flex; gap: 14px"><span class="disp" style="font-size: 28px; min-width: 22px; color: #B0124A">1</span><span><strong>We look it over.</strong> We read your request and ask any questions.</span></li>
+          <li style="display: flex; gap: 14px"><span class="disp" style="font-size: 28px; min-width: 22px; color: #B0124A">2</span><span><strong>You get a quote.</strong> Written, itemised, before any work.</span></li>
+          <li style="display: flex; gap: 14px"><span class="disp" style="font-size: 28px; min-width: 22px; color: #B0124A">3</span><span><strong>We lock in a time.</strong> Drop it off and we’ll keep you posted.</span></li>
+        </ol>
+        <div class="ph" style="aspect-ratio: 16 / 9; background: #d9d6cf; color: #55524c; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font: 500 12px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase">Photo — the workshop floor</div>
+      </div>
+      <a href="https://wa.me/" style="display: flex; flex-direction: column; gap: 8px; padding: 28px 32px; border: 1px solid #333333; color: #ffffff; text-decoration: none">
+        <span class="lbl">Quicker question?</span>
+        <span class="disp" style="font-size: 32px">Message us on WhatsApp →</span>
+      </a>
+      <div style="padding: 0 4px; display: flex; flex-direction: column; gap: 6px; color: #a3a3a3; font-size: 14px; line-height: 1.6">
+        <span>[Street address, Suburb] NSW · Sydney</span>
+        <span>Mon–Fri [hours] · Weekends by appointment</span>
+      </div>
+    </aside>
+  </section>
+
+  <footer style="border-top: 1px solid #1f1f1f">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: #8a8a8a; font-size: 13px">
+      <img src="../../assets/logo-horizontal.png" alt="Car Shop Oyaji" style="height: 22px; width: auto">
+      <span>© Car Shop Oyaji</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car Shop Oyaji — Builds</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F0EB}
+a{color:#B0124A}a:hover{color:#000000}
+.disp{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.9}
+.ph{background-color:#1a1a1a;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0.04) 0 2px,transparent 2px 14px);display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;color:#9a9a9a;font:500 12px/1.4 Inter,sans-serif;letter-spacing:0.08em;text-transform:uppercase}
+.navlink{color:#ffffff;text-decoration:none;font:600 14px Inter,sans-serif;letter-spacing:0.02em}
+.navlink:hover{color:#FF4F8B}
+.card:hover{border-color:#DB1A5B}
+</style>
+</helmet>
+<div style="background: #F2F0EB; color: #111111; font-family: Inter, sans-serif; min-height: 100%">
+
+  <header style="background: #000000">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <a href="Home.html" aria-label="Car Shop Oyaji home" style="display: block; line-height: 0"><img src="../../assets/logo-horizontal.png" alt="Car Shop Oyaji" style="height: 34px; width: auto"></a>
+      <nav aria-label="Main" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center">
+        <a class="navlink" href="Home.html#services">Services</a>
+        <a class="navlink" href="Builds.html" style="color: #FF4F8B">Builds</a>
+        <a class="navlink" href="Shop.html">Shop parts</a>
+        <a class="navlink" href="About.html">About</a>
+        <a class="navlink" href="Home.html#contact">Contact</a>
+      </nav>
+      <a href="Booking.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: #DB1A5B; color: #ffffff; text-decoration: none; font: 700 14px Inter, sans-serif">Book your car in</a>
+    </div>
+  </header>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #B0124A">From the workshop · Sydney</div>
+      <h1 class="disp" style="margin: 0; font-size: 120px; color: #000000">Builds</h1>
+      <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #4a4741">Every car through the door, minor or major — what came in, what we did, and the photos to prove it.</p>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; border-bottom: 1px solid #d6d2c9">
+    <div role="group" aria-label="Size of job" style="display: flex; gap: 8px; flex-wrap: wrap">
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; background: #000000; color: #ffffff; text-decoration: none; font: 600 14px Inter, sans-serif">All</a>
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #b9b4aa; color: #111111; text-decoration: none; font: 600 14px Inter, sans-serif">Major builds</a>
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #b9b4aa; color: #111111; text-decoration: none; font: 600 14px Inter, sans-serif">Minor work</a>
+    </div>
+    <div role="group" aria-label="Make" style="display: flex; gap: 8px; flex-wrap: wrap">
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; color: #111111; text-decoration: underline; text-underline-offset: 4px; font: 600 14px Inter, sans-serif">Nissan</a>
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; color: #111111; text-decoration: none; font: 600 14px Inter, sans-serif">Mazda</a>
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; color: #111111; text-decoration: none; font: 600 14px Inter, sans-serif">Subaru</a>
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; color: #111111; text-decoration: none; font: 600 14px Inter, sans-serif">Toyota</a>
+      <a href="Builds.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; color: #111111; text-decoration: none; font: 600 14px Inter, sans-serif">Honda</a>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 0; box-sizing: border-box">
+    <a class="card" href="Build.html" style="display: flex; flex-wrap: wrap; background: #000000; color: #ffffff; text-decoration: none; border: 1px solid #000000">
+      <div class="ph" style="flex: 999 1 560px; min-width: 0; min-height: 460px">Photo — feature build, hero shot</div>
+      <div style="flex: 1 1 360px; min-width: 0; padding: 48px; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <span style="border: 1px solid #DB1A5B; color: #FF4F8B; padding: 4px 10px; font: 700 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Major</span>
+          <span style="border: 1px solid #444444; color: #cfcfcf; padding: 4px 10px; font: 600 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Suspension + engine</span>
+        </div>
+        <div class="disp" style="font-size: 64px">Nissan 180SX</div>
+        <p style="margin: 0; color: #b5b5b5; font-size: 16px; line-height: 1.6">[Two-line summary of the feature build.]</p>
+        <span style="font: 700 15px Inter, sans-serif; color: #ffffff">View build · 17 photos · 3 videos →</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Grid -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 24px 24px 96px; box-sizing: border-box">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px">
+      <sc-for list="{{builds}}" as="b" hint-placeholder-count="9">
+        <a class="card" href="Build.html" style="display: flex; flex-direction: column; text-decoration: none; color: #111111; border: 1px solid #d6d2c9; background: #ffffff">
+          <div class="ph" style="aspect-ratio: 4 / 3; justify-content: space-between">
+            <span>{{b.photo}}</span>
+            <span style="background: #000000; color: #ffffff; padding: 6px 10px; font: 600 11px Inter, sans-serif; letter-spacing: 0.1em">{{b.count}}</span>
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+              <span style="background: {{b.scopeBg}}; color: {{b.scopeFg}}; border: 1px solid #000000; padding: 4px 10px; font: 700 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">{{b.scope}}</span>
+              <span style="color: #5f5b54; font: 600 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">{{b.type}}</span>
+            </div>
+            <h2 class="disp" style="margin: 6px 0 0; font-size: 34px; color: #000000">{{b.car}}</h2>
+            <p style="margin: 0; color: #4a4741; font-size: 15px; line-height: 1.5">{{b.summary}}</p>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: center; padding-top: 48px">
+      <a href="Builds.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border: 1px solid #000000; color: #000000; text-decoration: none; font: 700 15px Inter, sans-serif">Load more builds</a>
+    </div>
+  </section>
+
+  <footer style="background: #000000">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: #8a8a8a; font-size: 13px">
+      <img src="../../assets/logo-horizontal.png" alt="Car Shop Oyaji" style="height: 22px; width: auto">
+      <span>© Car Shop Oyaji · Sydney</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var major = { scope: 'Major', scopeBg: '#000000', scopeFg: '#ffffff' };
+    var minor = { scope: 'Minor', scopeBg: '#ffffff', scopeFg: '#000000' };
+    var rows = [
+      ['Mazda RX-7 FD3S', 'Photo — FD RX-7', '32 photos · 2 videos', major, 'Cooling + track prep'],
+      ['Subaru GC8 WRX', 'Photo — GC8', '8 photos', minor, 'Service'],
+      ['Toyota MR2 SW20', 'Photo — MR2', '11 photos · 1 video', minor, 'Coilover install'],
+      ['Nissan Skyline GT-R', 'Photo — GT-R', '64 photos · 4 videos', major, 'Engine'],
+      ['Mazda MX-5 NA', 'Photo — MX-5', '4 photos', minor, 'Timing belt'],
+      ['Nissan Silvia S15', 'Photo — S15', '8 photos', major, 'Suspension'],
+      ['Honda Integra DC2', 'Photo — Integra', '4 photos', minor, 'Brakes'],
+      ['Toyota Chaser JZX100', 'Photo — Chaser', '7 photos', minor, 'Track prep'],
+      ['Nissan 180SX', 'Photo — 180SX', '17 photos · 3 videos', major, 'Suspension + engine']
+    ];
+    return {
+      builds: rows.map(function (r) {
+        return Object.assign({ car: r[0], photo: r[1], count: r[2], type: r[4], summary: '[One-line summary of the work]' }, r[3]);
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

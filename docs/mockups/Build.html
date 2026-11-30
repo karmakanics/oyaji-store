@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car Shop Oyaji — Nissan 180SX build</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F0EB}
+a{color:#B0124A}a:hover{color:#000000}
+.disp{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.9}
+.ph{background-color:#1a1a1a;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0.04) 0 2px,transparent 2px 14px);display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;color:#9a9a9a;font:500 12px/1.4 Inter,sans-serif;letter-spacing:0.08em;text-transform:uppercase}
+.navlink{color:#ffffff;text-decoration:none;font:600 14px Inter,sans-serif;letter-spacing:0.02em}
+.navlink:hover{color:#FF4F8B}
+.gbtn{width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;background:#ffffff;color:#000000;border:0;cursor:pointer}
+.gbtn:hover{background:#DB1A5B;color:#ffffff}
+.thumb{cursor:pointer;padding:0;margin:0;border:2px solid transparent;background:none;display:block;width:100%}
+.thumb:hover{border-color:#DB1A5B}
+.buildgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+.galcol{position:sticky;top:24px;align-self:start}
+@media (max-width:960px){.buildgrid{grid-template-columns:minmax(0,1fr);gap:40px}.galcol{position:static}}
+</style>
+</helmet>
+<div style="background: #F2F0EB; color: #111111; font-family: Inter, sans-serif; min-height: 100%">
+
+  <header style="background: #000000">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <a href="Home.html" aria-label="Car Shop Oyaji home" style="display: block; line-height: 0"><img src="../../assets/logo-horizontal.png" alt="Car Shop Oyaji" style="height: 34px; width: auto"></a>
+      <nav aria-label="Main" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center">
+        <a class="navlink" href="Home.html#services">Services</a>
+        <a class="navlink" href="Builds.html" style="color: #FF4F8B">Builds</a>
+        <a class="navlink" href="Shop.html">Shop parts</a>
+        <a class="navlink" href="About.html">About</a>
+        <a class="navlink" href="Home.html#contact">Contact</a>
+      </nav>
+      <a href="Booking.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: #DB1A5B; color: #ffffff; text-decoration: none; font: 700 14px Inter, sans-serif">Book your car in</a>
+    </div>
+  </header>
+
+  <section style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box">
+    <div style="font: 500 13px Inter, sans-serif; color: #5f5b54; margin-bottom: 28px"><a href="Builds.html" style="color: #5f5b54">Builds</a> / Nissan 180SX</div>
+
+    <div class="buildgrid">
+
+      <!-- Gallery: stays in view while the text scrolls (wide screens only) -->
+      <div class="galcol" style="min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <div class="ph" style="aspect-ratio: 3 / 2; position: relative; justify-content: space-between; align-items: stretch; flex-direction: column; padding: 0">
+          <div style="display: flex; justify-content: flex-end; padding: 16px">
+            <span style="background: #000000; color: #ffffff; padding: 8px 12px; font: 600 12px Inter, sans-serif; letter-spacing: 0.1em">{{current.n}} / {{total}}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 16px; gap: 16px">
+            <button class="gbtn" type="button" aria-label="Previous" onClick="{{prev}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <sc-if value="{{current.isVideo}}" hint-placeholder-val="{{ false }}">
+              <button type="button" aria-label="Play video" style="display: flex; flex-direction: column; align-items: center; gap: 12px; background: none; border: 0; color: #ffffff; cursor: pointer; font: 600 13px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase">
+                <span style="width: 88px; height: 88px; border-radius: 50%; background: #DB1A5B; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+                {{current.label}}
+              </button>
+            </sc-if>
+            <sc-if value="{{current.isPhoto}}" hint-placeholder-val="{{ true }}">
+              <span style="font: 600 14px Inter, sans-serif; color: #cfcfcf; letter-spacing: 0.08em">{{current.label}}</span>
+            </sc-if>
+            <button class="gbtn" type="button" aria-label="Next" onClick="{{next}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
+          <div style="background: rgba(0,0,0,0.75); color: #ffffff; padding: 14px 18px; font: 400 15px/1.5 Inter, sans-serif; text-transform: none; letter-spacing: 0">{{current.caption}}</div>
+        </div>
+
+        <!-- Media filter + scrolling thumbnail strip (handles 50+ items without pushing the page down) -->
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <div role="group" aria-label="Show" style="display: flex; gap: 6px">
+            <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+              <button type="button" onClick="{{f.pick}}" style="min-height: 40px; padding: 0 14px; border: 1px solid #000000; background: {{f.bg}}; color: {{f.fg}}; font: 600 13px Inter, sans-serif; cursor: pointer">{{f.label}}</button>
+            </sc-for>
+          </div>
+          <span style="font: 500 13px Inter, sans-serif; color: #5f5b54">{{countLabel}}</span>
+        </div>
+        <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px">
+          <sc-for list="{{photos}}" as="ph" hint-placeholder-count="12">
+            <button class="thumb" type="button" aria-label="{{ph.aria}}" onClick="{{ph.pick}}" style="border-color: {{ph.ring}}; flex: 0 0 96px; width: 96px">
+              <div class="ph" style="height: 72px; padding: 6px; font-size: 10px; opacity: {{ph.dim}}; justify-content: space-between; position: relative">
+                <span>{{ph.n}}</span>
+                <sc-if value="{{ph.isVideo}}" hint-placeholder-val="{{ false }}">
+                  <span style="display: flex; align-items: center; gap: 4px; background: #DB1A5B; color: #ffffff; padding: 2px 6px; letter-spacing: 0"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>{{ph.dur}}</span>
+                </sc-if>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- Write-up -->
+      <article style="min-width: 0; display: flex; flex-direction: column; gap: 32px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <span style="background: #000000; color: #ffffff; padding: 6px 12px; font: 700 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Major</span>
+            <span style="border: 1px solid #b9b4aa; color: #3a3833; padding: 5px 12px; font: 600 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Suspension</span>
+            <span style="border: 1px solid #b9b4aa; color: #3a3833; padding: 5px 12px; font: 600 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">Engine</span>
+          </div>
+          <h1 class="disp" style="margin: 0; font-size: 80px; color: #000000">Nissan 180SX</h1>
+          <div style="font: 500 14px Inter, sans-serif; color: #5f5b54">[Month Year] · In the workshop [X] days</div>
+        </div>
+
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #d6d2c9">
+          <div style="padding: 14px 0; border-bottom: 1px solid #d6d2c9"><dt style="font: 600 11px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Chassis</dt><dd style="margin: 4px 0 0; font: 600 16px Inter, sans-serif">RPS13</dd></div>
+          <div style="padding: 14px 0; border-bottom: 1px solid #d6d2c9"><dt style="font: 600 11px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Engine</dt><dd style="margin: 4px 0 0; font: 600 16px Inter, sans-serif">[Engine]</dd></div>
+          <div style="padding: 14px 0; border-bottom: 1px solid #d6d2c9"><dt style="font: 600 11px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Used for</dt><dd style="margin: 4px 0 0; font: 600 16px Inter, sans-serif">[Street / track / drift]</dd></div>
+          <div style="padding: 14px 0; border-bottom: 1px solid #d6d2c9"><dt style="font: 600 11px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Owner</dt><dd style="margin: 4px 0 0; font: 600 16px Inter, sans-serif">[First name or @handle]</dd></div>
+        </dl>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h2 class="disp" style="margin: 0; font-size: 32px; color: #000000">The job</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2b2925">[2–3 sentences: what the owner came in with, what they wanted the car to do, and what we found once it was on the hoist.]</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2b2925">[What we did and why — written plainly, like you’d explain it at the counter.]</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h2 class="disp" style="margin: 0; font-size: 32px; color: #000000">Work done</h2>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #d6d2c9">
+            <li style="padding: 12px 0; border-bottom: 1px solid #d6d2c9; font-size: 15px; display: flex; gap: 12px"><span style="color: #B0124A; font-weight: 700">—</span>[Coilovers fitted and set up]</li>
+            <li style="padding: 12px 0; border-bottom: 1px solid #d6d2c9; font-size: 15px; display: flex; gap: 12px"><span style="color: #B0124A; font-weight: 700">—</span>[Arms and bushes replaced]</li>
+            <li style="padding: 12px 0; border-bottom: 1px solid #d6d2c9; font-size: 15px; display: flex; gap: 12px"><span style="color: #B0124A; font-weight: 700">—</span>[Timing belt and water pump]</li>
+            <li style="padding: 12px 0; border-bottom: 1px solid #d6d2c9; font-size: 15px; display: flex; gap: 12px"><span style="color: #B0124A; font-weight: 700">—</span>[Alignment]</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h2 class="disp" style="margin: 0; font-size: 32px; color: #000000">Parts used</h2>
+          <a href="Shop.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: #ffffff; border: 1px solid #d6d2c9; color: #111111; text-decoration: none; font: 600 15px Inter, sans-serif">Example — adjustable coilover kit<span style="color: #B0124A">Shop →</span></a>
+          <a href="Shop.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: #ffffff; border: 1px solid #d6d2c9; color: #111111; text-decoration: none; font: 600 15px Inter, sans-serif">Example — rear upper control arms<span style="color: #B0124A">Shop →</span></a>
+        </div>
+
+        <div style="background: #000000; color: #ffffff; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+          <div class="disp" style="font-size: 32px">Want something similar?</div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a href="Booking.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #DB1A5B; color: #ffffff; text-decoration: none; font: 700 15px Inter, sans-serif">Request a booking</a>
+            <a href="https://wa.me/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #ffffff; color: #ffffff; text-decoration: none; font: 700 15px Inter, sans-serif">WhatsApp us</a>
+          </div>
+        </div>
+
+        <!-- Easter egg: the old man's sign-off -->
+        <div style="display: flex; align-items: center; gap: 14px; opacity: 0.55">
+          <img src="../../assets/oyaji-black.png" alt="" style="width: 44px; height: auto">
+          <span style="font: 600 11px Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #3a3833">Checked by the old man</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Prev / next build -->
+  <nav aria-label="More builds" style="background: #000000">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+      <a href="Build.html" style="padding: 40px 24px 40px 0; border-right: 1px solid #262626; color: #ffffff; text-decoration: none; display: flex; flex-direction: column; gap: 8px">
+        <span style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a3a3">← Previous build</span>
+        <span class="disp" style="font-size: 40px">Subaru GC8 WRX</span>
+      </a>
+      <a href="Build.html" style="padding: 40px 0 40px 24px; color: #ffffff; text-decoration: none; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; text-align: right">
+        <span style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a3a3">Next build →</span>
+        <span class="disp" style="font-size: 40px">Mazda RX-7 FD3S</span>
+      </a>
+    </div>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: 0, filter: 'all' };
+  }
+  renderVals() {
+    var self = this;
+    // [label, caption, video duration or null]
+    var all = [
+      ['Walkaround', 'Quick walkaround on arrival — [caption]', '0:42'],
+      ['Arrival', 'Arrived for a coilover install and a noise from the rear — [caption]', null],
+      ['On the hoist', 'Up on the hoist for a full look underneath — [caption]', null],
+      ['Old suspension', 'Worn-out factory struts and tired bushes — [caption]', null],
+      ['Bush detail', 'Split rear bushes — the source of the noise — [caption]', null],
+      ['Parts laid out', 'Everything ready to go in — [caption]', null],
+      ['Front strip', 'Front struts out — [caption]', null],
+      ['Front end', 'Fronts fitted and torqued — [caption]', null],
+      ['Rear strip', 'Rear subframe area cleaned up — [caption]', null],
+      ['Rear end', 'Rear arms and bushes replaced — [caption]', null],
+      ['Engine bay', 'Timing belt and water pump while we were in there — [caption]', null],
+      ['Covers off', 'Timing covers off — [caption]', null],
+      ['Belt done', 'New belt, marks lined up — [caption]', null],
+      ['Cold start', 'First start after the belt job — [caption]', '0:18'],
+      ['Alignment', 'On the alignment rack — [caption]', null],
+      ['Ride height', 'Final ride height set — [caption]', null],
+      ['Wheel fitment', 'Wheel and guard clearance checked — [caption]', null],
+      ['Detail', 'Finished front corner — [caption]', null],
+      ['Road test', 'Out for a road test — [caption]', '1:05'],
+      ['Handover', 'Ready for pick-up — [caption]', null]
+    ];
+    var filter = this.state.filter;
+    var shots = all.filter(function (s) {
+      return filter === 'all' || (filter === 'video' ? !!s[2] : !s[2]);
+    });
+    var total = shots.length;
+    var idx = Math.min(this.state.idx, total - 1);
+    var nPhotos = all.filter(function (s) { return !s[2]; }).length;
+    var nVideos = all.length - nPhotos;
+    var photos = shots.map(function (s, i) {
+      return {
+        n: String(i + 1),
+        isVideo: !!s[2],
+        dur: s[2] || '',
+        aria: (s[2] ? 'Play video ' : 'Show photo ') + (i + 1) + ': ' + s[0],
+        ring: i === idx ? '#DB1A5B' : 'transparent',
+        dim: i === idx ? '1' : '0.7',
+        pick: function () { self.setState({ idx: i }); }
+      };
+    });
+    var cur = shots[idx];
+    var filters = [['all', 'All'], ['photo', 'Photos'], ['video', 'Videos']].map(function (f) {
+      var on = filter === f[0];
+      return {
+        label: f[1],
+        bg: on ? '#000000' : 'transparent',
+        fg: on ? '#ffffff' : '#000000',
+        pick: function () { self.setState({ filter: f[0], idx: 0 }); }
+      };
+    });
+    return {
+      total: total,
+      photos: photos,
+      filters: filters,
+      countLabel: nPhotos + ' photos · ' + nVideos + ' videos',
+      current: {
+        n: idx + 1,
+        isVideo: !!cur[2],
+        isPhoto: !cur[2],
+        label: (cur[2] ? 'Video — ' + cur[0] + ' · ' + cur[2] : 'Photo — ' + cur[0]),
+        caption: cur[1]
+      },
+      prev: function () { self.setState({ idx: (idx - 1 + total) % total }); },
+      next: function () { self.setState({ idx: (idx + 1) % total }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

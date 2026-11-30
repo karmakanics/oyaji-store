@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car Shop Oyaji — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#B0124A}a:hover{color:#000000}
+.disp{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.9}
+.ph{background-color:#1a1a1a;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0.04) 0 2px,transparent 2px 14px);display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;color:#9a9a9a;font:500 12px/1.4 Inter,sans-serif;letter-spacing:0.08em;text-transform:uppercase}
+.phl{background-color:#d9d6cf;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.05) 0 2px,transparent 2px 14px);display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;color:#55524c;font:500 12px/1.4 Inter,sans-serif;letter-spacing:0.08em;text-transform:uppercase}
+.navlink{color:#ffffff;text-decoration:none;font:600 14px Inter,sans-serif;letter-spacing:0.02em}
+.navlink:hover{color:#FF4F8B}
+.card:hover{border-color:#DB1A5B}
+.egg{opacity:0.35;transition:opacity .2s}
+.egg:hover{opacity:1}
+input,textarea{font:400 15px Inter,sans-serif}
+input::placeholder,textarea::placeholder{color:#6b6b6b}
+</style>
+</helmet>
+<div style="background: #000000; color: #ffffff; font-family: Inter, sans-serif; min-height: 100%; overflow: hidden">
+
+  <!-- Header -->
+  <header style="position: relative; z-index: 2; background: #000000; border-bottom: 1px solid #1f1f1f">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <a href="Home.html" aria-label="Car Shop Oyaji home" style="display: block; line-height: 0">
+        <img src="../../assets/logo-horizontal.png" alt="Car Shop Oyaji" style="height: 34px; width: auto">
+      </a>
+      <nav aria-label="Main" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center">
+        <a class="navlink" href="#services">Services</a>
+        <a class="navlink" href="Builds.html">Builds</a>
+        <a class="navlink" href="Shop.html">Shop parts</a>
+        <a class="navlink" href="About.html">About</a>
+        <a class="navlink" href="#contact">Contact</a>
+      </nav>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <a href="https://wa.me/" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #3a3a3a; color: #ffffff; text-decoration: none; font: 600 14px Inter, sans-serif">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path></svg>
+          WhatsApp
+        </a>
+        <a href="Booking.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: #DB1A5B; color: #ffffff; text-decoration: none; font: 700 14px Inter, sans-serif">Book your car in</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero: full-bleed car photo -->
+  <section class="ph" style="position: relative; min-height: 760px; padding: 0; align-items: stretch">
+    <div style="position: absolute; top: 24px; right: 24px; max-width: 360px; text-align: right">Hero photo — wide workshop shot, cars on hoists (e.g. FD RX-7, 180SX), lights on, bonnets up</div>
+    <div style="position: relative; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 75%)">
+      <div style="max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 24px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
+        <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+          <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #ffffff">Japanese performance workshop · Sydney</div>
+          <h1 class="disp" style="margin: 0; font-size: 120px; color: #ffffff">JDM, done<br>properly.</h1>
+          <p style="margin: 0; max-width: 540px; font-size: 19px; line-height: 1.6; color: #e0e0e0">Servicing, suspension, engine work and full builds for Japanese cars — with a written quote before we start.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a href="Booking.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; background: #DB1A5B; color: #ffffff; text-decoration: none; font: 700 16px Inter, sans-serif">Request a booking</a>
+          <a href="Builds.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; background: #ffffff; color: #000000; text-decoration: none; font: 700 16px Inter, sans-serif">See our builds</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: light section -->
+  <section id="services" style="background: #F2F0EB; color: #111111">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #B0124A">Services</div>
+          <h2 class="disp" style="margin: 0; font-size: 88px; color: #000000">What we do</h2>
+        </div>
+        <p style="margin: 0; max-width: 420px; color: #4a4741; font-size: 16px; line-height: 1.6">From a quick oil change to a full build. Every job gets a written quote before we pick up a spanner.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+        <sc-for list="{{services}}" as="s" hint-placeholder-count="6">
+          <a class="card" href="Booking.html" style="background: #ffffff; display: flex; flex-direction: column; text-decoration: none; color: #111111; border: 1px solid #e2dfd8">
+            <div class="phl" style="aspect-ratio: 16 / 9">{{s.photo}}</div>
+            <div style="padding: 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1">
+              <h3 class="disp" style="margin: 0; font-size: 36px; color: #000000">{{s.title}}</h3>
+              <p style="margin: 0; color: #4a4741; font-size: 15px; line-height: 1.6; flex-grow: 1">{{s.body}}</p>
+              <div style="font: 700 14px Inter, sans-serif; color: #000000">{{s.cta}}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Builds feed -->
+  <section id="builds" style="background: #000000">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #FF4F8B">From the workshop</div>
+          <h2 class="disp" style="margin: 0; font-size: 88px">Recent builds</h2>
+          <p style="margin: 0; max-width: 520px; color: #a3a3a3; font-size: 16px; line-height: 1.6">Every car that comes through the door — a quick service or a full rebuild — photographed and written up.</p>
+        </div>
+        <a href="Builds.html" style="font: 700 15px Inter, sans-serif; color: #ffffff; min-height: 44px; display: inline-flex; align-items: center">All builds →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+        <sc-for list="{{builds}}" as="b" hint-placeholder-count="3">
+          <a class="card" href="Build.html" style="display: flex; flex-direction: column; gap: 0; text-decoration: none; color: #ffffff; border: 1px solid #262626; background: #0a0a0a">
+            <div class="ph" style="aspect-ratio: 4 / 3; justify-content: space-between">
+              <span>{{b.photo}}</span>
+              <span style="background: #000000; color: #ffffff; padding: 6px 10px; font: 600 11px Inter, sans-serif; letter-spacing: 0.1em">{{b.count}}</span>
+            </div>
+            <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <span style="border: 1px solid #DB1A5B; color: #FF4F8B; padding: 4px 10px; font: 700 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">{{b.scope}}</span>
+                <span style="border: 1px solid #333333; color: #b5b5b5; padding: 4px 10px; font: 600 11px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase">{{b.type}}</span>
+              </div>
+              <h3 class="disp" style="margin: 6px 0 0; font-size: 34px">{{b.car}}</h3>
+              <p style="margin: 0; color: #a3a3a3; font-size: 15px; line-height: 1.5">{{b.summary}}</p>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop teaser: light grey -->
+  <section style="background: #E6E3DC; color: #111111">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #B0124A">Parts counter</div>
+          <h2 class="disp" style="margin: 0; font-size: 88px; color: #000000">Off our shelves</h2>
+          <p style="margin: 0; max-width: 480px; color: #4a4741; font-size: 16px; line-height: 1.6">New and quality-checked used parts, packed by the workshop and shipped Australia-wide.</p>
+        </div>
+        <a href="Shop.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #000000; color: #ffffff; text-decoration: none; font: 700 15px Inter, sans-serif">Shop all parts</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+        <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+          <a class="card" href="Shop.html" style="display: flex; flex-direction: column; text-decoration: none; color: #111111; border: 1px solid #d6d2c9; background: #ffffff">
+            <div class="phl" style="aspect-ratio: 1 / 1; justify-content: space-between">
+              <span>Product photo</span>
+              <span style="background: {{p.badgeBg}}; color: {{p.badgeFg}}; padding: 6px 10px; font: 700 11px Inter, sans-serif; letter-spacing: 0.1em">{{p.condition}}</span>
+            </div>
+            <div style="padding: 20px; display: flex; flex-direction: column; gap: 8px">
+              <div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #5f5b54">{{p.fits}}</div>
+              <div style="font: 600 16px/1.35 Inter, sans-serif">{{p.name}}</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px">
+                <span class="disp" style="font-size: 28px; color: #000000">[$ PRICE]</span>
+                <span style="font: 500 13px Inter, sans-serif; color: #5f5b54">{{p.stock}}</span>
+              </div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking band: black, pink only on the button -->
+  <section style="background: #000000">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 120px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #FF4F8B">Bookings</div>
+        <h2 class="disp" style="margin: 0; font-size: 88px">Book your<br>car in</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b5b5b5; max-width: 440px">Tell us what you drive and what it needs. We’ll come back with a time and a quote — usually within one working day.</p>
+        <a href="https://wa.me/" style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 48px; color: #ffffff; font: 700 16px Inter, sans-serif; text-decoration: underline; text-underline-offset: 4px">Rather chat? Message us on WhatsApp →</a>
+      </div>
+      <form style="flex: 1 1 520px; min-width: 0; background: #141414; border: 1px solid #262626; padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="h-car" style="font: 600 12px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #a3a3a3">Your car</label>
+          <input id="h-car" placeholder="e.g. 1996 Nissan 180SX" style="min-height: 48px; padding: 0 14px; background: #000000; border: 1px solid #333333; color: #ffffff">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="h-phone" style="font: 600 12px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #a3a3a3">Mobile / WhatsApp</label>
+          <input id="h-phone" placeholder="[Your number]" style="min-height: 48px; padding: 0 14px; background: #000000; border: 1px solid #333333; color: #ffffff">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1">
+          <label for="h-need" style="font: 600 12px Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #a3a3a3">What does it need?</label>
+          <textarea id="h-need" rows="3" placeholder="Service, coilovers, a noise you can’t place…" style="padding: 14px; background: #000000; border: 1px solid #333333; color: #ffffff; resize: vertical"></textarea>
+        </div>
+        <button type="button" style="grid-column: 1 / -1; min-height: 56px; background: #DB1A5B; color: #ffffff; border: 0; font: 700 16px Inter, sans-serif; cursor: pointer">Send booking request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact: light -->
+  <section id="contact" style="background: #F2F0EB; color: #111111">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 120px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
+      <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="font: 600 13px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #B0124A">Contact</div>
+          <h2 class="disp" style="margin: 0; font-size: 88px; color: #000000">Come say g’day</h2>
+        </div>
+        <a href="https://wa.me/" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; background: #000000; color: #ffffff; text-decoration: none">
+          <span style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font: 600 12px Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4F8B">Fastest reply</span>
+            <span class="disp" style="font-size: 44px">Chat on WhatsApp</span>
+          </span>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+        </a>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Workshop</div><div style="font-size: 16px; line-height: 1.6">[Street address]<br>[Suburb] NSW [Postcode]</div></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Hours</div><div style="font-size: 16px; line-height: 1.6">Mon–Fri [hours]<br>Weekends by appointment</div></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Phone</div><div style="font-size: 16px; line-height: 1.6">[Phone number]</div></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5b54">Email</div><div style="font-size: 16px; line-height: 1.6">[Email address]</div></div>
+        </div>
+      </div>
+      <div class="phl" style="flex: 1 1 520px; min-width: 0; min-height: 480px">Map embed</div>
+    </div>
+  </section>
+
+  <!-- Footer with the old man as an easter egg -->
+  <footer style="background: #000000">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-start">
+      <img src="../../assets/logo-primary.png" alt="Car Shop Oyaji" style="width: 220px; height: auto">
+      <div style="display: flex; gap: 64px; flex-wrap: wrap">
+        <div style="display: flex; flex-direction: column; gap: 12px"><div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a3a3">Workshop</div><a class="navlink" href="#services">Services</a><a class="navlink" href="Booking.html">Book in</a><a class="navlink" href="Builds.html">Builds</a></div>
+        <div style="display: flex; flex-direction: column; gap: 12px"><div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a3a3">Shop</div><a class="navlink" href="Shop.html">All parts</a><a class="navlink" href="Shop.html">Shipping &amp; returns</a><a class="navlink" href="Shop.html">Fitment help</a></div>
+        <div style="display: flex; flex-direction: column; gap: 12px"><div style="font: 600 12px Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a3a3">Follow</div><a class="navlink" href="https://instagram.com/">Instagram</a><a class="navlink" href="https://facebook.com/">Facebook</a><a class="navlink" href="https://wa.me/">WhatsApp</a></div>
+      </div>
+    </div>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 24px; border-top: 1px solid #1f1f1f; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: #8a8a8a; font-size: 13px">
+      <span>© Car Shop Oyaji · Sydney</span>
+      <img class="egg" src="../../assets/oyaji-white.png" alt="The Oyaji — 親父, the old man" title="親父 — the old man is watching" style="height: 40px; width: auto">
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var used = { badgeBg: '#000000', badgeFg: '#ffffff' };
+    var nu = { badgeBg: '#DB1A5B', badgeFg: '#ffffff' };
+    return {
+      services: [
+        { title: 'Servicing', photo: 'Photo — oil change on a hoist', body: 'Oil, filters, plugs, fluids and a once-over by people who know these engines.', cta: 'From [$ PRICE] →' },
+        { title: 'Suspension & coilovers', photo: 'Photo — coilover being fitted', body: 'Coilover installs, arms, bushes and setup — supplied by us or bring your own.', cta: 'From [$ PRICE] →' },
+        { title: 'Engine work', photo: 'Photo — engine bay, cam covers off', body: 'Timing belts, gaskets, turbo and cooling upgrades, through to full rebuilds.', cta: 'Quoted per job →' },
+        { title: 'Track & race prep', photo: 'Photo — car on track or in the pits', body: 'Pre-event checks, brakes, fluids and safety gear fitted so you spend the day driving.', cta: 'From [$ PRICE] →' },
+        { title: 'Full builds', photo: 'Photo — stripped shell mid-build', body: 'Planned with you stage by stage, with a clear quote and regular updates.', cta: 'Let’s talk →' },
+        { title: 'Parts supply & fitting', photo: 'Photo — parts shelves', body: 'New and used parts from our shelves, shipped to you or fitted in the workshop.', cta: 'Browse the shop →' }
+      ],
+      builds: [
+        { car: 'Nissan 180SX', photo: 'Photo — 180SX', count: '12 photos', scope: 'Major', type: 'Suspension + engine', summary: '[One-line summary of the work]' },
+        { car: 'Subaru GC8 WRX', photo: 'Photo — GC8', count: '6 photos', scope: 'Minor', type: 'Service', summary: '[One-line summary of the work]' },
+        { car: 'Mazda RX-7 FD3S', photo: 'Photo — FD RX-7', count: '9 photos', scope: 'Major', type: 'Cooling + track prep', summary: '[One-line summary of the work]' }
+      ],
+      products: [
+        Object.assign({ name: 'Example — coilover kit', fits: 'S13 / 180SX', condition: 'NEW', stock: 'In stock' }, nu),
+        Object.assign({ name: 'Example — front bumper (genuine)', fits: 'R31 Skyline', condition: 'USED', stock: '1 only' }, used),
+        Object.assign({ name: 'Example — intercooler pipe kit', fits: 'FD3S RX-7', condition: 'NEW', stock: 'In stock' }, nu),
+        Object.assign({ name: 'Example — gearbox mount set', fits: 'GC8 WRX', condition: 'USED', stock: '1 only' }, used)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
