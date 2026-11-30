@@ -16,6 +16,12 @@
   assign primary_url = section.settings.primary_link | default: book_fallback
   assign secondary_url = section.settings.secondary_link | default: builds_fallback
   assign image = section.settings.image
+
+  # Focal point set in the theme editor → CSS object-position. Skipped when none is set.
+  assign image_style = ''
+  if image.presentation.focal_point != blank
+    assign image_style = 'object-position: ' | append: image.presentation.focal_point | append: ';'
+  endif
 -%}
 
 <section
@@ -33,7 +39,7 @@
           loading: 'eager',
           fetchpriority: 'high',
           class: 'oyaji-hero__image',
-          style: image.presentation.focal_point | prepend: 'object-position: '
+          style: image_style
         }}
     {%- else -%}
       <div class="oyaji-ph oyaji-hero__ph">
@@ -121,8 +127,10 @@
     text-align: end;
   }
 
+  /* Phones: the text block covers most of the photo, so the shade reaches higher
+     to keep white text readable on bright photos. Desktop uses the mockup gradient. */
   .oyaji-hero__shade {
-    background: linear-gradient(0deg, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0) 75%);
+    background: linear-gradient(0deg, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.6) 50%, rgb(0 0 0 / 0.3) 80%, rgb(0 0 0 / 0.15) 100%);
   }
 
   .oyaji-hero__inner {
@@ -172,6 +180,10 @@
   }
 
   @media (min-width: 750px) {
+    .oyaji-hero__shade {
+      background: linear-gradient(0deg, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0) 75%);
+    }
+
     .oyaji-hero__inner {
       padding-block-end: 72px;
     }
