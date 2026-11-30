@@ -96,12 +96,12 @@
             class: 'oyaji-header__logo-image'
         }}
       {%- else -%}
-        {%- comment -%} width/height only reserve the aspect ratio; update them to the real PNG's ratio. {%- endcomment -%}
+        {%- comment -%} width/height match the asset PNG's aspect ratio. {%- endcomment -%}
         <img
           class="oyaji-header__logo-image"
           src="{{ 'logo-horizontal.png' | asset_url }}"
           alt="{{ shop.name | escape }}"
-          width="204"
+          width="218"
           height="34"
           loading="eager"
           fetchpriority="high"

@@ -46,13 +46,13 @@
             class: 'oyaji-footer__logo-image'
         }}
       {%- else -%}
-        {%- comment -%} width/height only reserve the aspect ratio; update them to the real PNG's ratio. {%- endcomment -%}
+        {%- comment -%} width/height match the asset PNG's aspect ratio. {%- endcomment -%}
         <img
           class="oyaji-footer__logo-image"
           src="{{ 'logo-primary.png' | asset_url }}"
           alt="{{ shop.name | escape }}"
           width="220"
-          height="160"
+          height="119"
           loading="lazy"
         >
       {%- endif -%}
@@ -178,7 +178,7 @@
       src="{{ 'oyaji-white.png' | asset_url }}"
       alt="{{ 'oyaji.footer.egg_alt' | t | escape }}"
       title="{{ 'oyaji.footer.egg_tooltip' | t | escape }}"
-      width="32"
+      width="30"
       height="40"
       loading="lazy"
       tabindex="0"
