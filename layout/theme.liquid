@@ -13,6 +13,12 @@
         type="image/png"
         href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
       >
+    {%- else -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ 'oyaji-black.png' | asset_url }}"
+      >
     {%- endif -%}
 
     {%- render 'view-transition-opt-in' -%}
@@ -23,6 +29,7 @@
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
+    {%- render 'oyaji-tokens' -%}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}

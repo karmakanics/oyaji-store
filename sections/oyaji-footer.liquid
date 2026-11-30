@@ -1,0 +1,384 @@
+{% comment %}
+  Section contract.
+  Car Shop Oyaji site footer (black): primary logo, three link columns
+  (Workshop / Shop / Follow) and a bottom bar with the copyright line and the
+  old-man easter egg (small, 35% opacity, full opacity on hover/focus).
+  The Follow column adds a WhatsApp link from the `whatsapp_number` theme setting.
+  @example
+  <!-- Lives in sections/footer-group.json; pick the column menus and social URLs in the theme editor. -->
+{% endcomment %}
+
+{%- liquid
+  assign root = routes.root_url | remove_last: '/'
+  assign whatsapp_prefill = 'oyaji.whatsapp.prefill_general' | t
+  capture whatsapp_url
+    render 'oyaji-whatsapp-url', message: whatsapp_prefill
+  endcapture
+  assign whatsapp_url = whatsapp_url | strip
+  assign workshop_menu = section.settings.workshop_menu
+  assign shop_menu = section.settings.shop_menu
+  assign has_follow = false
+  if section.settings.instagram_url != blank or section.settings.facebook_url != blank or whatsapp_url != blank
+    assign has_follow = true
+  endif
+-%}
+
+{%- comment -%} layout/theme.liquid already wraps the footer group in <footer>. {%- endcomment -%}
+<div
+  class="oyaji-footer oyaji-surface-dark"
+  {{ section.shopify_attributes }}
+>
+  <div class="oyaji-container oyaji-footer__top">
+    <a
+      class="oyaji-footer__logo"
+      href="{{ routes.root_url }}"
+    >
+      {%- if section.settings.logo != blank -%}
+        {%- assign footer_logo_height = 220 | divided_by: section.settings.logo.aspect_ratio | round -%}
+        {{
+          section.settings.logo
+          | image_url: width: 440
+          | image_tag:
+            alt: shop.name,
+            width: 220,
+            height: footer_logo_height,
+            loading: 'lazy',
+            class: 'oyaji-footer__logo-image'
+        }}
+      {%- else -%}
+        {%- comment -%} width/height only reserve the aspect ratio; update them to the real PNG's ratio. {%- endcomment -%}
+        <img
+          class="oyaji-footer__logo-image"
+          src="{{ 'logo-primary.png' | asset_url }}"
+          alt="{{ shop.name | escape }}"
+          width="220"
+          height="160"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </a>
+
+    <div class="oyaji-footer__columns">
+      {%- if section.settings.workshop_heading != blank -%}
+        <nav class="oyaji-footer__column" aria-labelledby="OyajiFooterWorkshop-{{ section.id }}">
+          <h2 class="oyaji-footer__heading" id="OyajiFooterWorkshop-{{ section.id }}">
+            {{- section.settings.workshop_heading | escape -}}
+          </h2>
+          <ul class="oyaji-footer__list" role="list">
+            {%- if workshop_menu != blank and workshop_menu.links.size > 0 -%}
+              {%- for link in workshop_menu.links -%}
+                <li>
+                  <a class="oyaji-footer__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              <li>
+                <a class="oyaji-footer__link" href="{{ root }}/#services">{{ 'oyaji.nav.services' | t }}</a>
+              </li>
+              <li>
+                <a class="oyaji-footer__link" href="{{ root }}/pages/book">{{ 'oyaji.nav.book_in' | t }}</a>
+              </li>
+              <li>
+                <a class="oyaji-footer__link" href="{{ root }}/pages/builds">{{ 'oyaji.nav.builds' | t }}</a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if section.settings.shop_heading != blank -%}
+        <nav class="oyaji-footer__column" aria-labelledby="OyajiFooterShop-{{ section.id }}">
+          <h2 class="oyaji-footer__heading" id="OyajiFooterShop-{{ section.id }}">
+            {{- section.settings.shop_heading | escape -}}
+          </h2>
+          <ul class="oyaji-footer__list" role="list">
+            {%- if shop_menu != blank and shop_menu.links.size > 0 -%}
+              {%- for link in shop_menu.links -%}
+                <li>
+                  <a class="oyaji-footer__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              <li>
+                <a class="oyaji-footer__link" href="{{ routes.all_products_collection_url }}">
+                  {{- 'oyaji.nav.all_parts' | t -}}
+                </a>
+              </li>
+              {%- if shop.shipping_policy != blank -%}
+                <li>
+                  <a class="oyaji-footer__link" href="{{ shop.shipping_policy.url }}">
+                    {{- 'oyaji.nav.shipping_returns' | t -}}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endif -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if has_follow and section.settings.follow_heading != blank -%}
+        <nav class="oyaji-footer__column" aria-labelledby="OyajiFooterFollow-{{ section.id }}">
+          <h2 class="oyaji-footer__heading" id="OyajiFooterFollow-{{ section.id }}">
+            {{- section.settings.follow_heading | escape -}}
+          </h2>
+          <ul class="oyaji-footer__list" role="list">
+            {%- if section.settings.instagram_url != blank -%}
+              <li>
+                <a
+                  class="oyaji-footer__link"
+                  href="{{ section.settings.instagram_url }}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {{- 'oyaji.footer.instagram' | t -}}
+                  <span class="oyaji-visually-hidden">{{ 'oyaji.general.opens_new_window' | t }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+            {%- if section.settings.facebook_url != blank -%}
+              <li>
+                <a
+                  class="oyaji-footer__link"
+                  href="{{ section.settings.facebook_url }}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {{- 'oyaji.footer.facebook' | t -}}
+                  <span class="oyaji-visually-hidden">{{ 'oyaji.general.opens_new_window' | t }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+            {%- if whatsapp_url != blank -%}
+              <li>
+                <a
+                  class="oyaji-footer__link"
+                  href="{{ whatsapp_url }}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {{- 'oyaji.whatsapp.label' | t -}}
+                  <span class="oyaji-visually-hidden">{{ 'oyaji.general.opens_new_window' | t }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="oyaji-container oyaji-footer__bottom">
+    {%- if section.settings.copyright != blank -%}
+      <p class="oyaji-footer__copyright">&copy; {{ section.settings.copyright | escape }}</p>
+    {%- endif -%}
+
+    {%- comment -%} Easter egg only (SPEC § 1): keep him small. {%- endcomment -%}
+    <img
+      class="oyaji-footer__egg"
+      src="{{ 'oyaji-white.png' | asset_url }}"
+      alt="{{ 'oyaji.footer.egg_alt' | t | escape }}"
+      title="{{ 'oyaji.footer.egg_tooltip' | t | escape }}"
+      width="32"
+      height="40"
+      loading="lazy"
+      tabindex="0"
+    >
+  </div>
+</div>
+
+{% stylesheet %}
+  .oyaji-footer {
+    display: block;
+  }
+
+  .oyaji-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+    padding-block: 64px 40px;
+  }
+
+  .oyaji-footer__logo {
+    display: block;
+    line-height: 0;
+  }
+
+  .oyaji-footer__logo:focus-visible,
+  .oyaji-footer__link:focus-visible,
+  .oyaji-footer__egg:focus-visible {
+    outline: 2px solid var(--c-pink-on-dark);
+    outline-offset: 3px;
+  }
+
+  .oyaji-footer__logo-image {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .oyaji-footer__columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+    min-width: 0;
+  }
+
+  .oyaji-footer__column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .oyaji-footer__heading {
+    margin: 0;
+    color: var(--c-muted-dark);
+    font-family: var(--oyaji-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .oyaji-footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .oyaji-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--c-white);
+    font-family: var(--oyaji-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .oyaji-footer__link:hover {
+    color: var(--c-pink-on-dark);
+  }
+
+  .oyaji-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 24px;
+    border-block-start: 1px solid #1f1f1f;
+  }
+
+  .oyaji-footer__copyright {
+    margin: 0;
+    color: #8a8a8a;
+    font-family: var(--oyaji-font-body);
+    font-size: 13px;
+  }
+
+  .oyaji-footer__egg {
+    display: block;
+    width: auto;
+    height: 40px;
+    opacity: 0.35;
+    transition: opacity var(--animation-speed, 0.2s) var(--animation-easing, ease);
+  }
+
+  .oyaji-footer__egg:hover,
+  .oyaji-footer__egg:focus-visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oyaji-footer__egg {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:oyaji.sections.footer.name",
+  "class": "oyaji-footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:oyaji.sections.footer.logo",
+      "info": "t:oyaji.sections.footer.logo_info"
+    },
+    {
+      "type": "header",
+      "content": "t:oyaji.sections.footer.columns"
+    },
+    {
+      "type": "text",
+      "id": "workshop_heading",
+      "label": "t:oyaji.sections.footer.workshop_heading",
+      "default": "Workshop"
+    },
+    {
+      "type": "link_list",
+      "id": "workshop_menu",
+      "label": "t:oyaji.sections.footer.workshop_menu",
+      "info": "t:oyaji.sections.footer.menu_info"
+    },
+    {
+      "type": "text",
+      "id": "shop_heading",
+      "label": "t:oyaji.sections.footer.shop_heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "t:oyaji.sections.footer.shop_menu",
+      "info": "t:oyaji.sections.footer.menu_info"
+    },
+    {
+      "type": "text",
+      "id": "follow_heading",
+      "label": "t:oyaji.sections.footer.follow_heading",
+      "default": "Follow"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "t:oyaji.sections.footer.instagram_url"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "t:oyaji.sections.footer.facebook_url"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:oyaji.sections.footer.whatsapp_info"
+    },
+    {
+      "type": "header",
+      "content": "t:oyaji.sections.footer.bottom_bar"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "t:oyaji.sections.footer.copyright",
+      "default": "Car Shop Oyaji · Sydney"
+    }
+  ]
+}
+{% endschema %}

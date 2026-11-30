@@ -8,7 +8,43 @@
  * ------------------------------------------------------------
  */
 {
-  "names": {
+  "oyaji": {
+    "settings": {
+      "whatsapp": {
+        "name": "WhatsApp",
+        "number": "WhatsApp number",
+        "number_info": "International format, digits only, no + or spaces. Example: 614XXXXXXXX. Leave blank to hide WhatsApp links."
+      }
+    },
+    "sections": {
+      "header": {
+        "name": "Oyaji header",
+        "logo": "Logo",
+        "logo_info": "Optional. Defaults to logo-horizontal.png from the theme assets.",
+        "menu": "Menu",
+        "menu_info": "Defaults to Services, Builds, Shop parts, About and Contact when the menu is empty.",
+        "book_url": "Booking page link",
+        "book_url_info": "Defaults to /pages/book."
+      },
+      "footer": {
+        "name": "Oyaji footer",
+        "logo": "Logo",
+        "logo_info": "Optional. Defaults to logo-primary.png from the theme assets.",
+        "columns": "Link columns",
+        "workshop_heading": "Workshop column heading",
+        "workshop_menu": "Workshop column menu",
+        "shop_heading": "Shop column heading",
+        "shop_menu": "Shop column menu",
+        "menu_info": "Leave empty to use the default links.",
+        "follow_heading": "Follow column heading",
+        "instagram_url": "Instagram URL",
+        "facebook_url": "Facebook URL",
+        "whatsapp_info": "The WhatsApp link uses the number in Theme settings > WhatsApp.",
+        "bottom_bar": "Bottom bar",
+        "copyright": "Copyright text"
+      }
+    }
+  },  "names": {
     "404": "404",
     "colors": "Paleta de colores",
     "custom_section": "Sección personalizada",

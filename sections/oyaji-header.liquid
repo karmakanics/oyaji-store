@@ -1,0 +1,507 @@
+{% comment %}
+  Section contract.
+  Car Shop Oyaji site header (black): logo, main navigation, WhatsApp + booking
+  actions and a cart link. Below 990px the nav moves into a <details> drawer and
+  the header shows logo, menu button, cart and the Book button.
+  WhatsApp links use the global `whatsapp_number` theme setting.
+  @example
+  <!-- Lives in sections/header-group.json; choose the menu and booking page in the theme editor. -->
+{% endcomment %}
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign book_url = section.settings.book_url | default: '/pages/book'
+  assign whatsapp_prefill = 'oyaji.whatsapp.prefill_general' | t
+  capture whatsapp_url
+    render 'oyaji-whatsapp-url', message: whatsapp_prefill
+  endcapture
+  assign whatsapp_url = whatsapp_url | strip
+  assign root = routes.root_url | remove_last: '/'
+  assign cart_label = 'oyaji.header.cart_label' | t: count: cart.item_count
+  assign cart_label_template = 'oyaji.header.cart_label' | t: count: '[count]'
+-%}
+
+{%- capture nav_links -%}
+  {%- if menu != blank and menu.links.size > 0 -%}
+    {%- for link in menu.links -%}
+      <li>
+        <a
+          class="oyaji-header__link"
+          href="{{ link.url }}"
+          {% if link.current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- link.title | escape -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- comment -%} Fallback until the merchant builds the menu in Navigation. {%- endcomment -%}
+    <li>
+      <a class="oyaji-header__link" href="{{ root }}/#services">{{ 'oyaji.nav.services' | t }}</a>
+    </li>
+    <li>
+      <a class="oyaji-header__link" href="{{ root }}/pages/builds">{{ 'oyaji.nav.builds' | t }}</a>
+    </li>
+    <li>
+      <a class="oyaji-header__link" href="{{ routes.all_products_collection_url }}">{{ 'oyaji.nav.shop' | t }}</a>
+    </li>
+    <li>
+      <a class="oyaji-header__link" href="{{ root }}/pages/about">{{ 'oyaji.nav.about' | t }}</a>
+    </li>
+    <li>
+      <a class="oyaji-header__link" href="{{ root }}/#contact">{{ 'oyaji.nav.contact' | t }}</a>
+    </li>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture whatsapp_icon -%}
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+  </svg>
+{%- endcapture -%}
+
+<oyaji-header
+  class="oyaji-header oyaji-surface-dark"
+  {{ section.shopify_attributes }}
+>
+  <header class="oyaji-container oyaji-header__inner">
+    <a
+      class="oyaji-header__logo"
+      href="{{ routes.root_url }}"
+    >
+      {%- if section.settings.logo != blank -%}
+        {%- assign header_logo_width = section.settings.logo.aspect_ratio | times: 34 | round -%}
+        {{
+          section.settings.logo
+          | image_url: width: 480
+          | image_tag:
+            alt: shop.name,
+            height: 34,
+            width: header_logo_width,
+            loading: 'eager',
+            fetchpriority: 'high',
+            class: 'oyaji-header__logo-image'
+        }}
+      {%- else -%}
+        {%- comment -%} width/height only reserve the aspect ratio; update them to the real PNG's ratio. {%- endcomment -%}
+        <img
+          class="oyaji-header__logo-image"
+          src="{{ 'logo-horizontal.png' | asset_url }}"
+          alt="{{ shop.name | escape }}"
+          width="204"
+          height="34"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {%- endif -%}
+    </a>
+
+    <nav
+      class="oyaji-header__nav"
+      aria-label="{{ 'oyaji.header.main_nav' | t }}"
+    >
+      <ul class="oyaji-header__list" role="list">
+        {{ nav_links }}
+      </ul>
+    </nav>
+
+    <div class="oyaji-header__actions">
+      {%- if whatsapp_url != blank -%}
+        <a
+          class="oyaji-button oyaji-button--sm oyaji-button--secondary-dark oyaji-header__whatsapp"
+          href="{{ whatsapp_url }}"
+          target="_blank"
+          rel="noopener"
+        >
+          {{- whatsapp_icon -}}
+          {{ 'oyaji.whatsapp.label' | t }}
+          <span class="oyaji-visually-hidden">{{ 'oyaji.general.opens_new_window' | t }}</span>
+        </a>
+      {%- endif -%}
+
+      <a
+        class="oyaji-header__cart"
+        href="{{ routes.cart_url }}"
+      >
+        <span class="oyaji-header__cart-icon" aria-hidden="true">
+          {{- 'icon-cart.svg' | inline_asset_content -}}
+        </span>
+        <span
+          class="oyaji-header__cart-count"
+          ref="cartCount"
+          aria-hidden="true"
+          {% if cart.item_count == 0 %}
+            hidden
+          {% endif %}
+        >
+          {%- if cart.item_count > 99 -%}99+{%- else -%}{{ cart.item_count }}{%- endif -%}
+        </span>
+        <span
+          class="oyaji-visually-hidden"
+          ref="cartLabel"
+          data-label-template="{{ cart_label_template | escape }}"
+        >
+          {{- cart_label -}}
+        </span>
+      </a>
+
+      <a
+        class="oyaji-button oyaji-button--sm oyaji-button--primary oyaji-header__book"
+        href="{{ book_url }}"
+      >
+        <span class="oyaji-header__book-long">{{ 'oyaji.header.book_long' | t }}</span>
+        <span class="oyaji-header__book-short" aria-hidden="true">{{ 'oyaji.header.book_short' | t }}</span>
+      </a>
+
+      <details class="oyaji-header__drawer" ref="drawer">
+        <summary
+          class="oyaji-header__menu-button"
+          ref="drawerToggle"
+        >
+          <span class="oyaji-header__menu-icon" aria-hidden="true">
+            <span></span>
+          </span>
+          <span class="oyaji-visually-hidden">{{ 'oyaji.header.menu' | t }}</span>
+        </summary>
+        <div class="oyaji-header__panel">
+          <nav aria-label="{{ 'oyaji.header.mobile_nav' | t }}">
+            <ul class="oyaji-header__drawer-list" role="list">
+              {{ nav_links }}
+            </ul>
+          </nav>
+          {%- if whatsapp_url != blank -%}
+            <a
+              class="oyaji-button oyaji-button--secondary-dark oyaji-header__drawer-whatsapp"
+              href="{{ whatsapp_url }}"
+              target="_blank"
+              rel="noopener"
+            >
+              {{- whatsapp_icon -}}
+              {{ 'oyaji.whatsapp.cta' | t }}
+              <span class="oyaji-visually-hidden">{{ 'oyaji.general.opens_new_window' | t }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </details>
+    </div>
+  </header>
+</oyaji-header>
+
+<script
+  src="{{ 'oyaji-header.js' | asset_url }}"
+  type="module"
+></script>
+
+{% stylesheet %}
+  body {
+    /* Horizon consumers read these; the stock header normally sets them. */
+    --header-height: 85px;
+    --header-group-height: var(--header-height);
+    --transparent-header-offset-boolean: 0; /* stylelint-disable-line declaration-property-value-disallowed-list */
+  }
+
+  .oyaji-header {
+    display: block;
+    position: relative;
+    z-index: 10;
+    border-block-end: 1px solid #1f1f1f;
+  }
+
+  .oyaji-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 16px;
+  }
+
+  .oyaji-header__logo {
+    display: block;
+    min-width: 0;
+    line-height: 0;
+  }
+
+  .oyaji-header__logo:focus-visible,
+  .oyaji-header__link:focus-visible,
+  .oyaji-header__cart:focus-visible,
+  .oyaji-header__menu-button:focus-visible {
+    outline: 2px solid var(--c-pink-on-dark);
+    outline-offset: 3px;
+  }
+
+  .oyaji-header__logo-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 28px;
+  }
+
+  .oyaji-header__nav {
+    display: none;
+    min-width: 0;
+  }
+
+  .oyaji-header__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .oyaji-header__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--c-white);
+    font-family: var(--oyaji-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .oyaji-header__link:hover,
+  .oyaji-header__link[aria-current='page'] {
+    color: var(--c-pink-on-dark);
+  }
+
+  .oyaji-header__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .oyaji-header__whatsapp {
+    display: none;
+  }
+
+  .oyaji-header__cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--c-white);
+  }
+
+  .oyaji-header__cart:hover {
+    color: var(--c-pink-on-dark);
+  }
+
+  .oyaji-header__cart-icon {
+    display: inline-flex;
+  }
+
+  .oyaji-header__cart-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .oyaji-header__cart-count {
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-end: 0;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 4px;
+    box-sizing: border-box;
+    background-color: var(--c-pink);
+    color: var(--c-white);
+    font-family: var(--oyaji-font-body);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .oyaji-header__book-long {
+    display: none;
+  }
+
+  /* Mobile drawer (native <details>) */
+  .oyaji-header__drawer {
+    position: static;
+  }
+
+  .oyaji-header__menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #3a3a3a;
+    color: var(--c-white);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .oyaji-header__menu-button::-webkit-details-marker {
+    display: none;
+  }
+
+  .oyaji-header__menu-icon,
+  .oyaji-header__menu-icon::before,
+  .oyaji-header__menu-icon::after,
+  .oyaji-header__menu-icon span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: currentcolor;
+  }
+
+  .oyaji-header__menu-icon {
+    position: relative;
+    background-color: transparent;
+  }
+
+  .oyaji-header__menu-icon::before,
+  .oyaji-header__menu-icon::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    transition: transform var(--animation-speed, 0.2s) var(--animation-easing, ease);
+  }
+
+  .oyaji-header__menu-icon::before {
+    transform: translateY(-6px);
+  }
+
+  .oyaji-header__menu-icon::after {
+    transform: translateY(6px);
+  }
+
+  .oyaji-header__drawer[open] .oyaji-header__menu-icon span {
+    opacity: 0;
+  }
+
+  .oyaji-header__drawer[open] .oyaji-header__menu-icon::before {
+    transform: rotate(45deg);
+  }
+
+  .oyaji-header__drawer[open] .oyaji-header__menu-icon::after {
+    transform: rotate(-45deg);
+  }
+
+  .oyaji-header__panel {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: 8px var(--oyaji-gutter) 32px;
+    background-color: var(--c-black);
+    border-block: 1px solid var(--c-line-dark);
+  }
+
+  .oyaji-header__drawer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .oyaji-header__drawer-list li + li {
+    border-block-start: 1px solid var(--c-line-dark);
+  }
+
+  .oyaji-header__drawer-list .oyaji-header__link {
+    width: 100%;
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  .oyaji-header__drawer-whatsapp {
+    width: 100%;
+    margin-block-start: 16px;
+  }
+
+  @media (min-width: 480px) {
+    .oyaji-header__book-long {
+      display: inline;
+    }
+
+    .oyaji-header__book-short {
+      display: none;
+    }
+  }
+
+  @media (min-width: 990px) {
+    .oyaji-header__inner {
+      gap: 24px;
+      padding-block: 20px;
+    }
+
+    .oyaji-header__logo-image {
+      max-height: 34px;
+    }
+
+    .oyaji-header__actions {
+      gap: 12px;
+    }
+
+    .oyaji-header__nav,
+    .oyaji-header__whatsapp {
+      display: flex;
+    }
+
+    .oyaji-header__drawer {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oyaji-header__menu-icon::before,
+    .oyaji-header__menu-icon::after {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:oyaji.sections.header.name",
+  "class": "oyaji-header-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:oyaji.sections.header.logo",
+      "info": "t:oyaji.sections.header.logo_info"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:oyaji.sections.header.menu",
+      "default": "main-menu",
+      "info": "t:oyaji.sections.header.menu_info"
+    },
+    {
+      "type": "url",
+      "id": "book_url",
+      "label": "t:oyaji.sections.header.book_url",
+      "info": "t:oyaji.sections.header.book_url_info"
+    }
+  ]
+}
+{% endschema %}

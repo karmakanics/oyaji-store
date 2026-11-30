@@ -1,0 +1,22 @@
+{% doc %}
+  Outputs a wa.me link for the shop's WhatsApp number (theme setting
+  `whatsapp_number`) with an optional URL-encoded prefill message.
+  Outputs nothing when the number is not set, so callers should capture the
+  result and skip the link when it is blank.
+
+  @param {string} [message] - Prefill text, e.g. "Hi Oyaji, ". Plain text; it is URL-encoded here.
+
+  @example
+  {% capture whatsapp_url %}{% render 'oyaji-whatsapp-url', message: 'Hi Oyaji, ' %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign whatsapp_digits = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' | strip
+  if whatsapp_digits != blank
+    echo 'https://wa.me/' | append: whatsapp_digits
+    if message != blank
+      # url_encode turns spaces into "+"; wa.me expects %20. A literal "+" is already %2B.
+      assign encoded_message = message | url_encode | replace: '+', '%20'
+      echo '?text=' | append: encoded_message
+    endif
+  endif
+-%}

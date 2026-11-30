@@ -57,6 +57,18 @@
     ]
   },
   {
+    "name": "t:oyaji.settings.whatsapp.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "t:oyaji.settings.whatsapp.number",
+        "info": "t:oyaji.settings.whatsapp.number_info",
+        "placeholder": "614XXXXXXXX"
+      }
+    ]
+  },
+  {
     "name": "t:names.colors",
     "settings": [
       {

@@ -1,0 +1,89 @@
+{% doc %}
+  Renders the Car Shop Oyaji brand foundation: font preloads, self-hosted
+  @font-face rules, and the global design tokens from docs/SPEC.md § 1.
+  Rendered once from layout/theme.liquid after Horizon's own variables so the
+  brand fonts and square corners win over the base theme defaults.
+
+  @example
+  {% render 'oyaji-tokens' %}
+{% enddoc %}
+
+{{ 'inter-variable.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'barlow-condensed-800-italic.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+
+<style>
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+    src: url('{{ 'barlow-condensed-800-italic.woff2' | asset_url }}') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('{{ 'inter-variable.woff2' | asset_url }}') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    /* Brand colours (SPEC § 1) */
+    --c-black: #000000;
+    --c-ink: #111111;
+    --c-pink: #db1a5b;
+    --c-pink-on-dark: #ff4f8b;
+    --c-pink-on-light: #b0124a;
+    --c-paper: #f2f0eb;
+    --c-stone: #e6e3dc;
+    --c-line-dark: #262626;
+    --c-line-light: #d6d2c9;
+    --c-muted-dark: #a3a3a3;
+    --c-muted-light: #4a4741;
+    --c-frame-dark: #1a1a1a;
+    --c-frame-light: #d9d6cf;
+    --c-white: #ffffff;
+
+    /* Type */
+    --oyaji-font-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue Condensed', sans-serif-condensed, sans-serif;
+    --oyaji-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --oyaji-size-page-title: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+    --oyaji-size-section-title: clamp(3rem, 2rem + 4vw, 5.5rem);
+    --oyaji-size-card-title: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+
+    /* Layout */
+    --oyaji-max-width: 1280px;
+    --oyaji-gutter: 24px;
+    --oyaji-section-pad: 72px;
+    --oyaji-button-height: 56px;
+    --oyaji-button-height-sm: 44px;
+
+    /* Brand fonts replace Horizon's font-picker families site-wide. */
+    --font-body--family: var(--oyaji-font-body);
+    --font-subheading--family: var(--oyaji-font-body);
+    --font-accent--family: var(--oyaji-font-body);
+    --font-heading--family: var(--oyaji-font-display);
+    --font-heading--style: italic;
+    --font-heading--weight: 800;
+
+    /* Square corners everywhere (SPEC § 1 Layout). */
+    --style-border-radius-xs: 0;
+    --style-border-radius-sm: 0;
+    --style-border-radius-md: 0;
+    --style-border-radius-lg: 0;
+    --style-border-radius-pills: 0;
+    --style-border-radius-inputs: 0;
+    --style-border-radius-buttons-primary: 0;
+    --style-border-radius-buttons-secondary: 0;
+    --style-border-radius-popover: 0;
+  }
+
+  @media (min-width: 750px) {
+    :root {
+      --oyaji-section-pad: 120px;
+    }
+  }
+</style>

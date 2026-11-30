@@ -8,7 +8,40 @@
  * ------------------------------------------------------------
  */
 {
-  "accessibility": {
+  "oyaji": {
+    "general": {
+      "opens_new_window": "(opens in a new window)"
+    },
+    "whatsapp": {
+      "label": "WhatsApp",
+      "cta": "Message us on WhatsApp",
+      "prefill_general": "Hi Oyaji, "
+    },
+    "header": {
+      "main_nav": "Main",
+      "mobile_nav": "Mobile",
+      "menu": "Menu",
+      "book_long": "Book your car in",
+      "book_short": "Book",
+      "cart_label": "Cart ({{ count }} items)"
+    },
+    "nav": {
+      "services": "Services",
+      "builds": "Builds",
+      "shop": "Shop parts",
+      "about": "About",
+      "contact": "Contact",
+      "book_in": "Book in",
+      "all_parts": "All parts",
+      "shipping_returns": "Shipping & returns"
+    },
+    "footer": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "egg_alt": "The Oyaji — 親父, the old man",
+      "egg_tooltip": "親父 — Senior is watching"
+    }
+  },  "accessibility": {
     "account": "கணக்கு",
     "active_filters": "செயலில் உள்ள வடிப்பான்கள்:",
     "cart": "கார்ட்",
